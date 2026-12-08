@@ -1,0 +1,228 @@
+
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Emberveil, a case study</title><meta name="claude:search" content="Case study of a first-person survival horror roguelike about gathering wood at night. Includes the core loop, the design thesis, a small interactive demo of a lamp that shares one fuel bar between light and attack, tabbed design decisions and the current development state. Dark forest footage with warm ember-gold accents."><meta name="description" content="Emberveil: a first-person survival horror roguelike about scarcity in the dark, built in Godot. The design thesis, the shared-fuel lamp, push-your-luck runs and two-axis progression."><meta property="og:title" content="Emberveil, a case study"><meta property="og:description" content="Emberveil: a first-person survival horror roguelike about scarcity in the dark, built in Godot. The design thesis, the shared-fuel lamp, push-your-luck runs and two-axis progression."><meta property="og:type" content="website"><meta property="og:url" content="https://kawan-vask.link/emberveil"><meta property="og:image" content="https://kawan-vask.link/assets/ember/og.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#000000"><link rel="icon" href="assets/site/favicon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,300..800&family=JetBrains+Mono:wght@400..800&display=swap"><link rel="stylesheet" href="assets/css/site.css">
+<style>
+.t-ember{--on-acc:#1A0F02}
+.gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.gallery figure{margin:0}
+@media (max-width:820px){.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.loop{list-style:none;counter-reset:s;margin:34px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;position:relative}
+.loop li{counter-increment:s;border:1px solid var(--line2);border-radius:var(--r);padding:22px;position:relative}
+.loop li::before{content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--acc);color:#000;font:700 17px var(--mono);margin-bottom:16px}
+.loop strong{display:block;font:700 17px/1.3 var(--mono);margin-bottom:6px}
+.loop span{color:var(--mute);font-size:16px}
+.loopback{display:flex;align-items:center;gap:14px;margin-top:14px;padding:14px 22px;border:1px dashed var(--acc);border-radius:999px;color:var(--acc);font:600 15px var(--mono)}
+.loopback svg{flex:none}
+@media (max-width:820px){.loop{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media (max-width:480px){.loop{grid-template-columns:minmax(0,1fr)}}
+
+.thesis-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.thesis-grid img{width:min(100%,380px);margin-inline:auto}
+.qa{margin-top:30px;display:grid;gap:8px}
+.qa p{margin:0}
+.qa .q{font:700 19px var(--mono);color:var(--mute)}
+.qa .a{font:700 19px var(--mono);color:var(--acc)}
+@media (max-width:820px){.thesis-grid{grid-template-columns:minmax(0,1fr)}.thesis-grid img{width:220px}}
+
+.demo{border:1px solid var(--line2);border-radius:var(--r);overflow:hidden}
+.demo-stage{position:relative;aspect-ratio:16/10;background:url(assets/ember/wood.webp) center/cover}
+.demo-stage::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse var(--rx,10%) var(--ry,14%) at 52% 72%,rgba(255,170,60,var(--warm,.08)) 0%,transparent 60%,rgba(0,0,0,.97) 100%)}
+.demo-msg{position:absolute;left:16px;top:14px;z-index:2;font:600 14px var(--mono);color:var(--ink);background:rgba(0,0,0,.6);padding:6px 12px;border-radius:999px}
+.demo-ui{padding:18px 20px 20px;display:grid;gap:16px}
+.fuel{display:grid;grid-template-columns:auto minmax(0,1fr) 4ch;gap:12px;align-items:center;font:600 14px var(--mono);color:var(--mute)}
+.fuel-bar{height:12px;border-radius:999px;background:rgba(237,234,227,.1);overflow:hidden}
+.fuel-bar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--acc2),var(--acc));border-radius:999px}
+.fuel output{text-align:right;color:var(--ink)}
+.demo-btns{display:flex;flex-wrap:wrap;gap:10px}
+.demo-btns .btn{min-height:44px;padding:10px 16px;font-size:14px}
+.demo-btns .btn[aria-pressed=true]{background:var(--acc);color:#000;border-color:var(--acc)}
+.demo-note{font-size:14px;color:var(--faint);margin:0}
+
+.state{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:30px}
+.state ul{margin:0;padding-left:1.1em;color:var(--mute)}
+.state li{margin-bottom:8px}
+.state li::marker{color:var(--acc)}
+@media (max-width:820px){.state{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body class="t-ember">
+<a class="skip" href="#main">Skip to content</a><header class="nav"><div class="wrap"><a class="me" href="index.html"><img src="assets/site/avatar.webp" alt="" width="38" height="38">Kawan Vasconcelos</a><button class="menu-btn" aria-expanded="false" aria-controls="site-links">Menu</button><nav aria-label="Main"><ul class="links" id="site-links"><li><a href="bagman.html"><span class="dot" style="--c:#D9A86C"></span>BAGMAN</a></li><li><a href="emberveil.html" aria-current=page><span class="dot" style="--c:#F0B03F"></span>Emberveil</a></li><li><a href="discharge.html"><span class="dot" style="--c:#E5322D"></span>Discharge</a></li><li><a href="hazy-fall.html"><span class="dot" style="--c:#36D7CC"></span>Hazy Fall</a></li><li><a href="resume.html">Resume</a></li><li><a class="cta" href="contact.html">Contact</a></li></ul></nav></div></header>
+<main id="main">
+  <section class="phero">
+    <div class="bg"><video data-auto muted loop playsinline preload="metadata" poster="assets/ember/night-poster.webp" src="assets/ember/night.mp4"></video></div>
+    <div class="wrap">
+      <img class="plogo" src="assets/ember/logo.webp" alt="Emberveil" width="520" height="97">
+      <p class="pitch">A survival horror roguelike about scarcity in the dark. Each night you leave a safe cabin to gather wood in a forest that wants you gone.</p>
+      <div class="btns"><a class="btn solid" href="#lamp">Try the lamp</a><a class="btn" href="https://www.youtube.com/@K-WanDev">Watch the devlog</a></div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <dl class="facts">
+      <div class="wide"><dt>My role</dt><dd>Solo: game design, systems design, programming</dd></div>
+      <div><dt>Engine</dt><dd>Godot 4.6</dd></div>
+      <div><dt>Genre</dt><dd>First-person survival horror roguelike</dd></div>
+      <div><dt>Status</dt><dd>In development, core loop playable</dd></div>
+    </dl>
+  </div>
+
+  <section class="band wrap">
+    <h2 class="mark">One night, four steps</h2>
+    <p class="body">The whole game repeats one loop. Each step is simple on its own; the pressure comes from doing them in the dark, on a shrinking supply of light.</p>
+    <ol class="loop">
+      <li><strong>Collect wood</strong><span>Leave the cabin and gather it from the forest.</span></li>
+      <li><strong>Feed the fireplace</strong><span>Bring it back before the night's goal runs out.</span></li>
+      <li><strong>Sleep</strong><span>The only safe moment of the night.</span></li>
+      <li><strong>Choose a power-up</strong><span>Draft one, then step into the next night.</span></li>
+    </ol>
+    <div class="loopback"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 3-6.2M4 4v4h4" fill="none" stroke="currentColor" stroke-width="2"/></svg>Every new night asks for more wood than the last.</div>
+    <div class="gallery" style="margin-top:36px">
+      <figure class="shot r169"><img src="assets/ember/cabin.webp" alt="Inside the cabin, a bed and the lit lantern" loading="lazy"></figure>
+      <figure class="shot r169"><img src="assets/ember/fireplace.webp" alt="The fireplace with the night's wood counter at 2 of 5" loading="lazy"></figure>
+      <figure class="shot r169"><img src="assets/ember/wood.webp" alt="A log on the forest floor lit by the lantern" loading="lazy"></figure>
+      <figure class="shot r169"><img src="assets/ember/powerups.webp" alt="Power-up draft screen with three choices" loading="lazy"></figure>
+    </div>
+    <p class="cap">Captures from the current build.</p>
+  </section>
+
+  <section class="band rule">
+    <div class="wrap thesis-grid">
+      <div>
+        <p class="thesis">Most horror games make light a comfort and combat a power fantasy. I wanted the opposite.</p>
+        <p class="body" style="margin-top:22px">A game where the thing that keeps you safe is the thing you're always running out of.</p>
+        <div class="qa"><p class="q">How do you make darkness frightening when light is free?</p><p class="a">Make light cost something. Every system follows from that.</p></div>
+      </div>
+      <img src="assets/ember/lantern-spin.webp" alt="The Emberveil lantern, rotating" width="380" height="380" loading="lazy">
+    </div>
+  </section>
+
+  <section class="band rule" id="lamp">
+    <div class="wrap split">
+      <div>
+        <h2 class="mark">The shared-fuel lamp</h2>
+        <p class="body">The lamp has two modes and <strong>one fuel bar</strong>. Raising it lights your way: dim, safe and cheap. Firing the beam burns enemies, but drains fuel much faster.</p>
+        <p class="body">Fighting now means seeing less later. Fuel only comes back from sap, which is scarce and always deeper in the dark.</p>
+        <p class="body">Try it: the demo runs the same trade-off with made-up numbers.</p>
+      </div>
+      <div class="demo">
+        <div class="demo-stage" id="stage"><span class="demo-msg" id="msg">Lamp lowered</span></div>
+        <div class="demo-ui">
+          <div class="fuel"><span>Fuel</span><div class="fuel-bar"><i id="bar"></i></div><output id="pct">100</output></div>
+          <div class="demo-btns">
+            <button class="btn" type="button" id="raise" aria-pressed="false">Raise lamp</button>
+            <button class="btn" type="button" id="beam" aria-pressed="false">Hold to fire beam</button>
+            <button class="btn" type="button" id="sap">Collect sap</button>
+            <button class="btn" type="button" id="reset">Reset</button>
+          </div>
+          <p class="demo-note">Illustrative values, not the game's tuning.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band rule">
+    <div class="wrap">
+      <h2 class="mark">Design decisions</h2>
+      <div class="tabs" role="tablist" aria-label="Design decisions">
+        <button class="tab" role="tab" id="t1" aria-controls="p1" aria-selected="true">Push your luck</button>
+        <button class="tab" role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">Two-axis progression</button>
+        <button class="tab" role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1">The darkness model</button>
+      </div>
+      <div class="panel split" role="tabpanel" id="p1" aria-labelledby="t1">
+        <div class="body"><p>The night's wood goal always goes up, so the player is constantly pushed outward. But the forest is a gradient: the farther you go, the darker it gets, the more enemies spawn, and the more fuel you burn just by being out there.</p><p>The bag is small on purpose. You can't strip the forest in one trip, so every run becomes a negotiation between a safe return and a greedy push for more. The whole loop lives in one question the player keeps asking: <strong>go deeper, or go home?</strong></p></div>
+        <figure class="shot r169" style="margin:0"><video muted loop playsinline preload="none" poster="assets/ember/walk-poster.webp" src="assets/ember/walk.mp4" data-auto></video></figure>
+      </div>
+      <div class="panel split" role="tabpanel" id="p2" aria-labelledby="t2" hidden>
+        <div class="body"><p>Progression runs on two axes that reward opposite behaviour. <strong>Power-ups</strong> are drafted between nights: random, build-defining, and lost on death, so no two runs play the same.</p><p>The <strong>vendor</strong> is the deliberate axis. It's paid in wood the player chose to bank instead of burn, which turns a survival resource into an investment with a real cost. One axis rewards adapting to what you get; the other rewards planning ahead. Together they give a run both variety and intention.</p></div>
+        <figure class="shot r169" style="margin:0"><img src="assets/ember/powerups.webp" alt="Choosing one of three power-ups between nights" loading="lazy"></figure>
+      </div>
+      <div class="panel split" role="tabpanel" id="p3" aria-labelledby="t3" hidden>
+        <div class="body"><p>The world is never pitch black. You always see silhouettes, movement at the edge of vision, and distant points of light that may or may not matter. Total darkness hides the threat; partial darkness suggests it.</p><p>Fear comes from uncertainty: knowing something is out there without knowing what it is or how close. It also gives the lamp a clear job. It isn't there to reveal that things exist. It's there to <strong>identify them, and to hurt them</strong>. Raising it is always a choice, never a reflex.</p></div>
+        <figure class="shot r169" style="margin:0"><video muted loop playsinline preload="none" poster="assets/ember/beam-poster.webp" src="assets/ember/beam.mp4"></video></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="band rule">
+    <div class="wrap split rev">
+      <figure class="shot r169" style="margin:0"><video muted loop playsinline preload="none" poster="assets/ember/blockout-poster.webp" src="assets/ember/blockout.mp4" data-auto></video></figure>
+      <div>
+        <h2 class="mark">Greybox first</h2>
+        <p class="body">Before any final art, I tested the lamp in an empty greybox: how far the raised light should reach, how fast the beam should burn, and how enemy zones feel when you can only half see them. The look came later; the pressure had to work first.</p>
+        <div class="gallery" style="grid-template-columns:repeat(2,minmax(0,1fr));margin-top:22px">
+          <figure class="shot r169"><img src="assets/ember/concept-1.webp" alt="Early greybox room lit by the lamp" loading="lazy"></figure>
+          <figure class="shot r169"><img src="assets/ember/concept-2.webp" alt="Early greybox of the cabin interior" loading="lazy"></figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band rule">
+    <div class="wrap lesson">
+      <div><h2 class="mark">Lesson learned</h2><p class="pull">I stopped designing systems and started designing pressure.</p></div>
+      <div class="body">
+        <p>Emberveil started as a much louder game than it needed to be. I was designing it like a combat game, with more systems, faster fights and bigger numbers, and it simply wasn't scary. The systems worked. The game didn't.</p>
+        <p>The diagnosis was uncomfortable: nothing cost anything. Light was free, combat was cheap, and there was no clock. The enemies weren't the problem; the absence of pressure was.</p>
+        <p>So I cut the power fantasy and re-anchored the project on one thesis: the tension lives in scarcity, not in the fighting. That meant killing features I liked, including a second boss, a complex lake and weather effects. What survived is what serves the thesis.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band rule">
+    <div class="wrap">
+      <h2 class="mark">Where it stands</h2>
+      <p class="body">Emberveil is in active development. This page grows with it.</p>
+      <div class="state">
+        <div class="card"><h3>Playable now</h3><ul><li>The full night loop, start to finish</li><li>Dual-mode lamp and the fuel economy</li><li>Wood economy and the night's goal</li><li>Wave-based enemy director</li><li>Vendor, shop and power-up drafts</li><li>Death and roguelike reset</li></ul></div>
+        <div class="card"><h3>In progress</h3><ul><li>The bestiary: one readable rule per creature</li><li>Tuning pass on darkness and fuel</li><li>Visual identity and hero assets</li></ul></div>
+        <div class="card"><h3>Next</h3><ul><li>The boss duel</li><li>The lake set piece</li><li>First external playtests</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap"><a class="next t-discharge" href="discharge.html"><div><small>Next project</small><img src="assets/discharge/logo.webp" alt="Discharge" loading="lazy"></div><span class="go" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></a></div>
+</main>
+<footer class="foot"><div class="wrap"><ul><li><a href="mailto:kawanvasconcelos53@gmail.com">kawanvasconcelos53@gmail.com</a></li><li><a href="https://www.linkedin.com/in/kawan-vask/">LinkedIn</a></li><li><a href="https://www.youtube.com/@K-WanDev">YouTube</a></li><li><a href="resume.html">Resume</a></li></ul><p>&copy; <span data-year>2026</span> Kawan Vasconcelos. All game art shown is my own work unless noted.</p></div></footer><script src="assets/js/site.js"></script>
+<script>
+{
+  const stage = document.getElementById('stage');
+  const bar = document.getElementById('bar');
+  const pct = document.getElementById('pct');
+  const msg = document.getElementById('msg');
+  const raise = document.getElementById('raise');
+  const beam = document.getElementById('beam');
+  let fuel = 100, raised = false, firing = false, last = performance.now();
+  const paint = () => {
+    const mode = fuel <= 0 ? 'out' : firing ? 'beam' : raised ? 'raised' : 'low';
+    const look = { out: [4, 6, 0, 'Out of fuel. The dark wins.'], low: [12, 16, .08, 'Lamp lowered'], raised: [34, 44, .16, 'Lamp raised: you can see'], beam: [62, 70, .42, 'Beam firing: burning fuel fast'] }[mode];
+    stage.style.setProperty('--rx', look[0] + '%');
+    stage.style.setProperty('--ry', look[1] + '%');
+    stage.style.setProperty('--warm', look[2]);
+    msg.textContent = look[3];
+    bar.style.width = fuel + '%';
+    pct.textContent = Math.round(fuel);
+    raise.setAttribute('aria-pressed', String(raised));
+    beam.setAttribute('aria-pressed', String(firing));
+  };
+  const tick = (now) => {
+    const dt = Math.min(0.1, (now - last) / 1000); last = now;
+    if (fuel > 0) fuel = Math.max(0, fuel - dt * (firing ? 14 : raised ? 1.6 : 0));
+    if (fuel <= 0) { firing = false; }
+    paint();
+    requestAnimationFrame(tick);
+  };
+  raise.addEventListener('click', () => { if (fuel > 0) raised = !raised; paint(); });
+  const fireOn = (e) => { e.preventDefault(); if (fuel > 0) firing = true; };
+  const fireOff = () => { firing = false; };
+  beam.addEventListener('pointerdown', fireOn);
+  ['pointerup', 'pointerleave', 'pointercancel'].forEach((ev) => beam.addEventListener(ev, fireOff));
+  beam.addEventListener('keydown', (e) => { if (e.key === ' ' || e.key === 'Enter') fireOn(e); });
+  beam.addEventListener('keyup', fireOff);
+  document.getElementById('sap').addEventListener('click', () => { fuel = Math.min(100, fuel + 25); window.portfolioToast && window.portfolioToast('+25 fuel. Sap is always deeper in the dark.'); });
+  document.getElementById('reset').addEventListener('click', () => { fuel = 100; raised = false; firing = false; paint(); });
+  paint();
+  requestAnimationFrame(tick);
+}
+</script>
+</body></html>

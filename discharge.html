@@ -1,0 +1,196 @@
+
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Discharge, a case study</title><meta name="claude:search" content="Case study of a short first-person horror game about a night shift during a blackout. Covers the core loop, an interactive demo of a UV flashlight that stuns a creature if held on it, the creature's behaviour, feedback design and a scope table. Black page with alarm-red headings and ultraviolet purple stills."><meta name="description" content="Discharge: a first-person survival horror game made solo in 7 days in Unreal Engine 5. The UV flashlight, the creature, readable feedback and what got cut to ship."><meta property="og:title" content="Discharge, a case study"><meta property="og:description" content="Discharge: a first-person survival horror game made solo in 7 days in Unreal Engine 5. The UV flashlight, the creature, readable feedback and what got cut to ship."><meta property="og:type" content="website"><meta property="og:url" content="https://kawan-vask.link/discharge"><meta property="og:image" content="https://kawan-vask.link/assets/discharge/og.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#000000"><link rel="icon" href="assets/site/favicon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,300..800&family=JetBrains+Mono:wght@400..800&display=swap"><link rel="stylesheet" href="assets/css/site.css">
+<style>
+.t-discharge{--on-acc:#fff}
+.phero .bg img{object-position:62% 40%}
+.steps{list-style:none;counter-reset:s;margin:28px 0 0;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.steps li{counter-increment:s;display:flex;align-items:center;gap:10px;font:600 15px var(--mono)}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:32px;height:32px;border-radius:50%;border:1px solid var(--acc);color:var(--acc);font-size:14px}
+.steps li+li::after{content:none}
+.steps .sep{color:var(--faint)}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:34px}
+@media (max-width:640px){.pair{grid-template-columns:minmax(0,1fr)}}
+
+.uv{border:1px solid var(--line2);border-radius:var(--r);overflow:hidden}
+.uv-stage{position:relative;aspect-ratio:16/10;background:#000}
+.uv-stage img{width:100%;height:100%;object-fit:cover;filter:brightness(var(--lit,.28)) saturate(var(--sat,.6));transition:filter .2s}
+.uv-stage.stunned img{filter:brightness(.55) saturate(.2) blur(1px)}
+.uv-tag{position:absolute;left:16px;top:14px;font:600 14px var(--mono);background:rgba(0,0,0,.65);padding:6px 12px;border-radius:999px}
+.uv-ui{padding:18px 20px 20px;display:grid;gap:14px}
+.meter{display:grid;grid-template-columns:7.5em minmax(0,1fr) 5ch;gap:12px;align-items:center;font:600 14px var(--mono);color:var(--mute)}
+.meter .track{height:10px;border-radius:999px;background:rgba(237,234,227,.1);overflow:hidden}
+.meter i{display:block;height:100%;width:0;border-radius:999px;background:var(--acc2)}
+.meter.charge i{background:var(--ink)}
+.meter output{text-align:right;color:var(--ink)}
+.hold{min-height:52px;border-radius:999px;border:1px solid var(--acc2);background:none;color:var(--ink);font:650 15px var(--mono);cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none}
+.hold:active,.hold.on{background:var(--acc2);color:#000}
+.hold:disabled{opacity:.45;cursor:not-allowed}
+.uv-note{font-size:14px;color:var(--faint);margin:0}
+.points{display:grid;gap:22px;margin-top:24px}
+.points h3{color:var(--acc)}
+.points p{margin:0;color:var(--mute)}
+td.hi{color:var(--ink)}
+</style>
+</head>
+<body class="t-discharge">
+<a class="skip" href="#main">Skip to content</a><header class="nav"><div class="wrap"><a class="me" href="index.html"><img src="assets/site/avatar.webp" alt="" width="38" height="38">Kawan Vasconcelos</a><button class="menu-btn" aria-expanded="false" aria-controls="site-links">Menu</button><nav aria-label="Main"><ul class="links" id="site-links"><li><a href="bagman.html"><span class="dot" style="--c:#D9A86C"></span>BAGMAN</a></li><li><a href="emberveil.html"><span class="dot" style="--c:#F0B03F"></span>Emberveil</a></li><li><a href="discharge.html" aria-current=page><span class="dot" style="--c:#E5322D"></span>Discharge</a></li><li><a href="hazy-fall.html"><span class="dot" style="--c:#36D7CC"></span>Hazy Fall</a></li><li><a href="resume.html">Resume</a></li><li><a class="cta" href="contact.html">Contact</a></li></ul></nav></div></header>
+<main id="main">
+  <section class="phero">
+    <div class="bg"><img src="assets/discharge/creature-face.webp" alt="" fetchpriority="high"></div>
+    <div class="wrap">
+      <img class="plogo" src="assets/discharge/logo.webp" alt="Discharge" width="520" height="129">
+      <p class="pitch">Night shift. The power's out. Something is moving in the dark with you.</p>
+      <div class="btns">
+        <a class="btn solid" data-play href="https://k-wandev.itch.io/discharge"><span class="label">Play on itch.io</span></a>
+        <a class="btn" href="https://www.youtube.com/@K-WanDev">Watch the devlog</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <dl class="facts">
+      <div class="wide"><dt>My role</dt><dd>Solo: game design, Blueprint scripting, level design, audio</dd></div>
+      <div><dt>Engine</dt><dd>Unreal Engine 5, Blueprints only</dd></div>
+      <div><dt>Production</dt><dd>7 days</dd></div>
+      <div><dt>Genre</dt><dd>First-person survival horror</dd></div>
+    </dl>
+  </div>
+
+  <section class="band wrap">
+    <div class="split top">
+      <div>
+        <p class="thesis">From zero Unreal experience to a finished, packaged game in one week, alone.</p>
+      </div>
+      <div>
+        <p class="body">I was coming from Godot, so the scope had to be honest from day one. One building, one goal, one threat you can't kill. No combat. No dialogue. The story is told only through the environment.</p>
+        <ol class="steps" aria-label="Core loop">
+          <li>Find 3 fuses</li><li>Restore power</li><li>Use the keycard</li><li>Escape</li>
+        </ol>
+        <p class="body" style="margin-top:18px">All while the creature hunts you.</p>
+      </div>
+    </div>
+    <div class="pair">
+      <figure class="shot r169" style="margin:0"><img src="assets/discharge/fusebox.webp" alt="The fuse box lit by red emergency lights" loading="lazy"></figure>
+      <figure class="shot r169" style="margin:0"><img src="assets/discharge/door.webp" alt="A locked door in the flashlight beam" loading="lazy"></figure>
+    </div>
+  </section>
+
+  <section class="band rule">
+    <div class="wrap split">
+      <div>
+        <h2 class="mark">The UV flashlight: a defense, not a weapon</h2>
+        <p class="body">Hold the beam on the creature for <strong>3 continuous seconds</strong> to stun it. Break contact and the count resets. The light holds <strong>8 seconds of charge</strong>, then forces a cooldown, so you have to pick your moment.</p>
+        <p class="body">It makes you stand still and face the thing running at you. The tension comes from waiting, not fighting.</p>
+      </div>
+      <div class="uv">
+        <div class="uv-stage" id="uvstage"><img src="assets/discharge/uv.webp" alt="The creature lit by ultraviolet light" loading="lazy"><span class="uv-tag" id="uvtag">It's coming</span></div>
+        <div class="uv-ui">
+          <div class="meter"><span>Stun</span><div class="track"><i id="stun"></i></div><output id="stunv">0.0s</output></div>
+          <div class="meter charge"><span>UV charge</span><div class="track"><i id="chg" style="width:100%"></i></div><output id="chgv">8.0s</output></div>
+          <button class="hold" type="button" id="hold">Press and hold to aim the UV light</button>
+          <p class="uv-note">Stun and charge times match the game. The cooldown length here is illustrative.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band rule">
+    <div class="wrap split rev">
+      <figure class="shot r169" style="margin:0"><img src="assets/discharge/creature-room.webp" alt="The creature standing in a red-lit room" loading="lazy"></figure>
+      <div>
+        <h2 class="mark">The creature</h2>
+        <div class="points">
+          <div><h3>You can't kill it, only avoid it</h3><p>It patrols random points instead of fixed routes, so players can't memorize its path. It's faster than you: once it sees you, it's already closing in.</p></div>
+          <div><h3>A stun isn't an escape</h3><p>When the stun wears off, it checks whether it can still see you. Stunning it in your face doesn't make you safe.</p></div>
+          <div><h3>Disoriented, not wounded</h3><p>For the stun reaction I used an attack animation swinging at nothing instead of a hit reaction. It reads as confused, not hurt. The creature is invulnerable, so the animation shouldn't suggest otherwise.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band rule">
+    <div class="wrap split">
+      <div>
+        <h2 class="mark">Every system tells the player something</h2>
+        <div class="points">
+          <div><h3>Power is a reward you can see</h3><p>Restoring power turns the pulsing red emergency lights white, and the fog itself lights up.</p></div>
+          <div><h3>Two channels, one message</h3><p>Items are outlined only when you aim at them within reach, the same rule as the interact prompt. No spotting fuses through walls.</p></div>
+          <div><h3>Sound carries information</h3><p>The heartbeat, heard in your head, is your state. The creature's breathing, placed in the world, tells you where it is. When you're hurt, the whole mix goes muffled.</p></div>
+        </div>
+      </div>
+      <figure class="shot r169" style="margin:0"><img src="assets/discharge/lights.webp" alt="The same room before and after power is restored: red emergency light on one side, white light on the other" loading="lazy"><figcaption class="cap" style="padding:0 14px 12px">Before and after restoring power.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="band rule">
+    <div class="wrap">
+      <h2 class="mark">Scoped to ship</h2>
+      <p class="body">Seven days meant deciding early what the game would not be.</p>
+      <div class="scroll" style="margin-top:26px">
+        <table class="stack">
+          <thead><tr><th>Feature</th><th>Planned</th><th>Shipped</th><th>Changed at</th></tr></thead>
+          <tbody>
+            <tr><td data-l="Feature">Levels</td><td data-l="Planned">2</td><td data-l="Shipped" class="hi">1</td><td data-l="Changed at">Production</td></tr>
+            <tr><td data-l="Feature">Combat</td><td data-l="Planned">Yes</td><td data-l="Shipped" class="hi">UV stun only</td><td data-l="Changed at">Design</td></tr>
+            <tr><td data-l="Feature">Stealth system</td><td data-l="Planned">Yes</td><td data-l="Shipped" class="hi">Cut</td><td data-l="Changed at">Design</td></tr>
+            <tr><td data-l="Feature">Sprint</td><td data-l="Planned">Yes</td><td data-l="Shipped" class="hi">Cut</td><td data-l="Changed at">Production</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="band rule">
+    <div class="wrap lesson">
+      <div><h2 class="mark">Lesson learned</h2><p class="pull">A design document decides what goes into the game. Only playing it decides whether it stays.</p></div>
+      <div class="body">
+        <p>I went into Discharge with a design document and seven days. On paper the plan was solid. On screen, a lot of it wasn't.</p>
+        <p>The heartbeat I picked for the chase didn't carry enough tension on its own, so the creature got its own breathing. The dust particles, at a value that seemed reasonable, turned the level into a firefly storm; the right value was forty times lower. The item outline worked exactly as designed and showed every fuse through the walls. Head bob on the flashlight made it look like a loose object instead of a body in motion, so I cut it, even after building it.</p>
+        <p>None of these problems showed up in the document. They only showed up when I played. So I changed how I work: build a small piece, play it, look at the screen, adjust. The plan got Discharge started. Playing it is what finished it.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap"><a class="next t-hazy" href="hazy-fall.html"><div><small>Next project</small><img class="pixel" src="assets/hazy/logo.webp" alt="Hazy Fall" loading="lazy" style="max-height:110px"></div><span class="go" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></a></div>
+</main>
+<footer class="foot"><div class="wrap"><ul><li><a href="mailto:kawanvasconcelos53@gmail.com">kawanvasconcelos53@gmail.com</a></li><li><a href="https://www.linkedin.com/in/kawan-vask/">LinkedIn</a></li><li><a href="https://www.youtube.com/@K-WanDev">YouTube</a></li><li><a href="resume.html">Resume</a></li></ul><p>&copy; <span data-year>2026</span> Kawan Vasconcelos. All game art shown is my own work unless noted.</p></div></footer><script src="assets/js/site.js"></script>
+<script>
+{
+  const STUN = 3, CHARGE = 8, COOL = 5;
+  const stage = document.getElementById('uvstage');
+  const tag = document.getElementById('uvtag');
+  const hold = document.getElementById('hold');
+  const stunI = document.getElementById('stun'), stunV = document.getElementById('stunv');
+  const chgI = document.getElementById('chg'), chgV = document.getElementById('chgv');
+  let aiming = false, stun = 0, charge = CHARGE, cool = 0, stunned = 0, last = performance.now();
+  const loop = (now) => {
+    const dt = Math.min(0.1, (now - last) / 1000); last = now;
+    if (cool > 0) {
+      cool = Math.max(0, cool - dt);
+      charge = CHARGE * (1 - cool / COOL);
+      if (cool === 0) { charge = CHARGE; hold.disabled = false; tag.textContent = stunned > 0 ? 'Stunned' : "It's coming"; }
+    } else if (aiming && stunned <= 0) {
+      charge = Math.max(0, charge - dt);
+      stun = Math.min(STUN, stun + dt);
+      if (stun >= STUN) { stunned = 4; aiming = false; stun = 0; hold.classList.remove('on'); tag.textContent = 'Stunned. Run before it looks again.'; }
+      else if (charge <= 0) { aiming = false; stun = 0; cool = COOL; hold.disabled = true; hold.classList.remove('on'); tag.textContent = 'Out of charge. Cooling down.'; }
+    }
+    if (stunned > 0) { stunned = Math.max(0, stunned - dt); if (stunned === 0 && cool === 0) tag.textContent = "It's looking for you again"; }
+    stage.classList.toggle('stunned', stunned > 0);
+    stage.style.setProperty('--lit', aiming ? 1 : .28);
+    stage.style.setProperty('--sat', aiming ? 1.3 : .6);
+    stunI.style.width = (stun / STUN * 100) + '%'; stunV.textContent = stun.toFixed(1) + 's';
+    chgI.style.width = (charge / CHARGE * 100) + '%'; chgV.textContent = cool > 0 ? 'wait' : charge.toFixed(1) + 's';
+    requestAnimationFrame(loop);
+  };
+  const start = (e) => { e.preventDefault(); if (hold.disabled || stunned > 0) return; aiming = true; hold.classList.add('on'); tag.textContent = 'Holding the beam on it'; };
+  const stop = () => { if (!aiming) return; aiming = false; stun = 0; hold.classList.remove('on'); if (cool === 0 && stunned <= 0) tag.textContent = 'Contact broken. The count resets.'; };
+  hold.addEventListener('pointerdown', start);
+  ['pointerup', 'pointerleave', 'pointercancel'].forEach((ev) => hold.addEventListener(ev, stop));
+  hold.addEventListener('keydown', (e) => { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) start(e); });
+  hold.addEventListener('keyup', stop);
+  requestAnimationFrame(loop);
+}
+</script>
+</body></html>
