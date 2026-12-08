@@ -121,3 +121,8 @@
   /* Footer year */
   document.querySelectorAll('[data-year]').forEach((el) => { el.textContent = new Date().getFullYear(); });
 }
+
+// External links (YouTube, itch.io, LinkedIn...) open in a new tab so visitors keep their place in the portfolio
+document.querySelectorAll('a[href^="http"]').forEach((a) => {
+  if (a.host !== location.host) { a.target = '_blank'; a.rel = 'noopener'; }
+});
