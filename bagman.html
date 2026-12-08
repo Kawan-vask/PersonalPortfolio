@@ -1,6 +1,6 @@
 
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>BAGMAN, a case study</title><meta name="claude:search" content="Case study of a first-person horror game seen through a VHS camcorder. Shows the premise, the design pillars, an interactive tension curve beat by beat, the rules behind every scare, before-and-after dialogue edits and a scope table. Dark found-footage look with sepia stills and a REC overlay."><meta name="description" content="BAGMAN (O Homem do Saco): a first-person psychological horror game seen through a family VHS camera in rural Brazil, 2004. The tension curve, the scare rules and the cuts behind it."><meta property="og:title" content="BAGMAN, a case study"><meta property="og:description" content="BAGMAN (O Homem do Saco): a first-person psychological horror game seen through a family VHS camera in rural Brazil, 2004. The tension curve, the scare rules and the cuts behind it."><meta property="og:type" content="website"><meta property="og:url" content="https://kawan-vask.link/bagman"><meta property="og:image" content="https://kawan-vask.link/assets/bagman/og.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#000000"><link rel="icon" href="assets/site/favicon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,300..800&family=JetBrains+Mono:wght@400..800&family=VT323&display=swap"><link rel="stylesheet" href="assets/css/site.css">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>BAGMAN, a case study</title><meta name="claude:search" content="Case study of a first-person horror game seen through a VHS camcorder. Shows the premise, the design pillars, an interactive tension curve where each beat shows its screenshot, the rules behind every scare, before-and-after dialogue edits and a scope table. Dark found-footage look with sepia stills and a REC overlay."><meta name="description" content="BAGMAN (O Homem do Saco): a first-person psychological horror game seen through a family VHS camera in rural Brazil, 2004. The tension curve, the scare rules and the cuts behind it."><meta property="og:title" content="BAGMAN, a case study"><meta property="og:description" content="BAGMAN (O Homem do Saco): a first-person psychological horror game seen through a family VHS camera in rural Brazil, 2004. The tension curve, the scare rules and the cuts behind it."><meta property="og:type" content="website"><meta property="og:url" content="https://kawan-vask.link/bagman"><meta property="og:image" content="https://kawan-vask.link/assets/bagman/og.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#000000"><link rel="icon" href="assets/site/favicon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,300..800&family=JetBrains+Mono:wght@400..800&family=VT323&display=swap"><link rel="stylesheet" href="assets/css/site.css">
 <style>
 .t-bagman{--on-acc:#140C04}
 .phero .bg{left:28%}
@@ -16,6 +16,10 @@
 @media (max-width:720px){.hud{top:86px;bottom:auto;gap:10px;flex-direction:row;left:var(--gut);right:var(--gut);justify-content:space-between}}
 
 .pillars{margin-top:44px}
+.wide-fig{margin:44px 0 0}
+.wide-shot{aspect-ratio:auto}
+.wide-shot img{height:auto;display:block}
+.pair figure{margin:0}
 .threads{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 40px;margin-top:36px}
 .threads h3{color:var(--acc)}
 .threads p{color:var(--mute);margin:0}
@@ -25,20 +29,25 @@
 .curve .fig{position:relative;height:clamp(240px,30vw,330px);margin-top:36px}
 .curve .fig svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .curve svg text{font:600 13px var(--mono);fill:var(--faint);paint-order:stroke;stroke:#000;stroke-width:4px}
-.beats{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;margin-top:14px}
+.beats{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px;margin-top:14px}
 .beat{min-height:56px;padding:8px 4px;border:1px solid transparent;border-radius:12px;background:none;color:var(--mute);font:600 13px/1.25 var(--mono);cursor:pointer;text-align:center}
 .beat b{display:block;font-weight:700;color:var(--faint);margin-bottom:2px}
 .beat:hover{color:var(--ink);border-color:var(--line2)}
 .beat[aria-pressed=true]{color:#000;background:var(--acc);border-color:var(--acc)}
 .beat[aria-pressed=true] b{color:#000}
-.beat-card{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1fr);gap:24px 36px;margin-top:26px;padding:26px 28px;border:1px solid var(--line2);border-radius:var(--r)}
+.beat-card{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px 36px;align-items:start;margin-top:26px;padding:22px;border:1px solid var(--line2);border-radius:var(--r)}
+.beat-shot{margin:0}
+.beat-shot img,.beat-shot.empty{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;border:1px solid var(--line);display:block}
+.beat-shot figcaption{font-size:14px;color:var(--mute);margin-top:8px}
+.beat-shot.empty{display:grid;place-items:center;padding:20px;text-align:center;background:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 2px,transparent 2px 4px),#050505;font:400 22px/1.2 "VT323",var(--mono);color:var(--faint)}
+.beat-text dl{margin:16px 0 0}
 .beat-card h3{margin:0;color:var(--acc)}
 .beat-card .lvl{font:600 14px var(--mono);color:var(--mute);margin-top:6px}
 .beat-card dt{font:600 14px var(--mono);color:var(--faint);margin-bottom:6px}
 .beat-card dd{margin:0;color:var(--ink)}
 .legend{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:16px;font-size:14px;color:var(--mute)}
 .legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;vertical-align:0;background:var(--c)}
-@media (max-width:760px){.beats{grid-template-columns:repeat(5,minmax(0,1fr))}.beat-card{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:760px){.beats{grid-template-columns:repeat(3,minmax(0,1fr))}.beat-card{grid-template-columns:minmax(0,1fr);padding:16px}}
 
 .layers-list{list-style:none;counter-reset:l;margin:28px 0 0;padding:0;display:grid;gap:22px}
 .layers-list li{counter-increment:l;display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px}
@@ -83,7 +92,7 @@
     <dl class="facts">
       <div class="wide"><dt>My role</dt><dd>Solo: design, narrative, levels, lighting, sound</dd></div>
       <div><dt>Engine</dt><dd>Unreal Engine 5</dd></div>
-      <div><dt>Production</dt><dd>7 production days</dd></div>
+      <div><dt>Production</dt><dd>7 days</dd></div>
       <div><dt>Playtime</dt><dd>12 to 15 minutes</dd></div>
       <div><dt>Languages</dt><dd>PT-BR, EN, ES, ZH, RU</dd></div>
       <div><dt>Status</dt><dd>Chapter 1 complete</dd></div>
@@ -94,10 +103,11 @@
     <div class="split top">
       <p class="thesis">Most horror games start scary. I wanted one that starts boring on purpose, and lets the player's own routine turn on them.</p>
       <div>
-      <p class="lead" style="margin-bottom:1em">Finados, the Day of the Dead holiday, 2004. You drive alone to your grandmother's farmhouse in the countryside of São Paulo to film it with the family VHS camera for a sale listing. Someone has been using the house. When it gets dark, a man with a burlap sack over his head starts watching you.</p>
-      <p class="body">The game grows out of a legend almost every Brazilian heard as a child: <strong>the Homem do Saco</strong>, the man with the sack, who takes anyone still outside after dark. Everything in it is built so a first-time player feels that legend come true, one ordinary chore at a time.</p>
+        <p class="lead" style="margin-bottom:1em">October 31, 2004. Your grandmother has passed away and the family is selling her farmhouse in the countryside of São Paulo. You drive there alone with the family camcorder to film every room for the listing. Someone has been using the house. When night falls, a man with a burlap sack over his head starts watching you.</p>
+        <p class="body">The tape is found two days later, on Finados, the Day of the Dead. The game grows out of a legend almost every Brazilian heard as a child: <strong>the Homem do Saco</strong>, the man with the sack, who takes anyone still outside after dark.</p>
       </div>
     </div>
+    <figure class="wide-fig"><div class="shot wide-shot"><img src="assets/bagman/menu.webp" alt="BAGMAN title screen over the farmhouse at dusk" loading="lazy" width="1600" height="771"></div><figcaption class="cap">The title screen: grandma's farmhouse at dusk, before anything happens.</figcaption></figure>
     <div class="cols pillars">
       <div class="card"><h3>A Brazilian routine that goes wrong</h3><p>Every task is something any Brazilian has done: flip the main breaker, brew a pot of coffee, take out the trash, fix the TV antenna, answer the landline. Familiar enough that the player relaxes, which is exactly when it changes.</p></div>
       <div class="card"><h3>The camcorder is the window</h3><p>You see the whole game through the family camera's viewfinder, with REC and the date in the corner. The filter sells the found footage, hides what the assets can't, and gives me a signal: when he's close, the tape fails.</p></div>
@@ -108,20 +118,16 @@
   <section class="band rule">
     <div class="wrap">
       <h2 class="mark">Four story threads, told without a single cutscene</h2>
-      <p class="body">The story lives only in short lines of text, sound and objects that appear or disappear. The player puts it together.</p>
+      <p class="body">The story lives only in short lines, sound and objects that appear or disappear. The player puts it together.</p>
       <div class="threads">
-        <div><h3>Someone is living in the house</h3><p>Fresh food in the dog's bowl. A cigarette butt from today. Grandma's bed, rumpled.</p></div>
-        <div><h3>Pipoca is missing</h3><p>Your aunt mentions it in a voicemail. A bark in the distance at dusk. At the end, the dog's collar sits on the table where you left your car key.</p></div>
-        <div><h3>"I'm sure I..."</h3><p>The back door you left open is locked. The TV turns itself on. The key disappears. He's playing with you.</p></div>
-        <div><h3>The legend</h3><p>Grandma used to say the Homem do Saco took anyone still out after dark. It's said once, at dusk, and never explained again.</p></div>
+        <div><h3>A house full of her</h3><p>Filming each room brings back a memory: Sunday lunches in the living room, the smell of cornmeal cake in the kitchen, the guest room where he slept on school holidays. The scares land harder because the house is loved.</p></div>
+        <div><h3>Someone is living here</h3><p>Fresh food in the dog's bowl. A cigarette butt in the ashtray, in a house where grandma never let anyone smoke. Her bed, all rumpled.</p></div>
+        <div><h3>Pipoca is missing</h3><p>Your aunt's voicemail says the dog ran off again, still looking for grandma. Later, in the dark, her collar is lying on the guest room floor.</p></div>
+        <div><h3>"Must have been the wind"</h3><p>The back door locks itself. The TV turns itself on. The phone rings and there's only breathing. He explains every one of them away. The player is the one who gets suspicious.</p></div>
       </div>
       <div class="pair">
-        <figure class="shot r169" style="margin:0"><img src="assets/bagman/coffee.webp" alt="Making coffee on the stove in the farmhouse kitchen" data-missing="Screenshot to add: the coffee on the stove. Save it as assets/bagman/coffee.webp"></figure>
-        <figure class="shot r169" style="margin:0"><img src="assets/bagman/tv.webp" alt="The living room TV showing static in the dark" data-missing="Screenshot to add: the TV turned on by itself. Save it as assets/bagman/tv.webp"></figure>
-      </div>
-      <div class="pair" style="margin-top:10px">
-        <p class="cap">Brewing coffee is a deliberate breather, the last calm moment before the house turns.</p>
-        <p class="cap">You didn't turn the TV on. The game never says who did.</p>
+        <figure><div class="shot r169"><img src="assets/bagman/living.webp" alt="Grandma's living room in warm lamplight, with the REC overlay" loading="lazy" width="1600" height="899"></div><figcaption class="cap">Grandma's living room at 17:42, filmed for the listing. Nothing is wrong yet.</figcaption></figure>
+        <figure><div class="shot r169"><img src="assets/bagman/tv.webp" alt="An old CRT TV showing static in the living room, objective: fix the TV antenna" loading="lazy" width="1600" height="900"></div><figcaption class="cap">The TV is on, all static. He blames the antenna.</figcaption></figure>
       </div>
     </div>
   </section>
@@ -130,9 +136,9 @@
     <div class="wrap">
       <h2 class="mark" id="curve-h">Tension before the scare</h2>
       <p class="body">I planned BAGMAN as a tension curve before building a single scare. Each stretch has one job: build, release, or let the player breathe. Pick a beat to see what drives it.</p>
-      <div class="fig"><svg id="curve" role="img" aria-label="Tension rises from low at arrival to maximum during the escape, drops to a false relief in the car, then spikes at the back seat."></svg></div>
+      <div class="fig"><svg id="curve" role="img" aria-label="Tension rises from low at arrival, breathes during the coffee, climbs to maximum during the escape, drops to a false relief in the car, then spikes at the back seat."></svg></div>
       <div class="beats" id="beats"></div>
-      <div class="legend"><span style="--c:var(--acc)">Tension</span><span style="--c:#D7322A">Scare or peak</span></div>
+      <div class="legend"><span style="--c:var(--acc)">Tension</span><span style="--c:#D7322A">Scare</span></div>
       <div class="beat-card" id="beat-card" aria-live="polite"></div>
     </div>
   </section>
@@ -144,11 +150,11 @@
         <h2 class="mark">Every scare works in three layers</h2>
         <p class="body">The player can look anywhere, so no scare can depend on them looking at the right spot by luck.</p>
         <ol class="layers-list">
-          <li><div><h3>Sound first</h3><p>Every scare starts with a sound coming from where it lives: a bark, a whistle, a door, footsteps. The player turns around on their own.</p></div></li>
+          <li><div><h3>Sound first</h3><p>Every scare starts with a sound coming from where it lives: a bark, a door, footsteps, breathing on the line. The player turns around on their own.</p></div></li>
           <li><div><h3>The figure, never in view</h3><p>He only appears where the camera isn't pointing. He never pops into existence in front of you.</p></div></li>
           <li><div><h3>Gone inside a glitch</h3><p>If he vanishes while you're watching, the tape fails and he's gone in the middle of the failure. The glitch is the edit of the scare.</p></div></li>
         </ol>
-        <p class="note">The big story scares don't rely on any of this. They're guaranteed by where you are, sitting facing the TV or locked in the car, or by the camera turning on its own. And every figure stands in light, so no scare is lost to the dark on any graphics setting.</p>
+        <p class="note">The big story scares don't rely on luck at all. They're guaranteed by where you are, sitting facing the TV or behind the wheel, or by the camera turning on its own. And every figure stands in light, so no scare is lost to the dark on any graphics setting.</p>
       </div>
     </div>
   </section>
@@ -156,12 +162,12 @@
   <section class="band rule">
     <div class="wrap split">
       <div>
-        <h2 class="mark">The Bagman: a silhouette and a sound</h2>
-        <p class="body">In the dark, through a VHS filter, texture detail disappears. What reads is shape and sound, so that's what I designed him with.</p>
+        <h2 class="mark">The Bagman, seen in glimpses</h2>
+        <p class="body">He's never on screen for long. In the dark, through a VHS filter, texture detail disappears and only a silhouette reads, so every appearance is staged around light and distance, and each one gets closer than the last.</p>
         <ul class="traits">
-          <li>Tall and thin, with a burlap sack for a face and two dark holes for eyes.</li>
-          <li>A heavy, slowed-down walk, and the sound of something being dragged behind him.</li>
-          <li>He doesn't search for you. He follows the exact path you took, so he comes through the same doors you did, and a door you slam behind you bursts open again.</li>
+          <li>First a shape passing the front window, then a figure at the gate under the streetlight, then him on the road, right behind you.</li>
+          <li>At the reveal you choose: run for the house and lock the door, or gamble on the car.</li>
+          <li>Closed doors don't stop him. A door you slam behind you bursts open again.</li>
           <li>Getting caught isn't game over. You restart the stretch from a checkpoint, so a first playthrough never loses its pace.</li>
         </ul>
       </div>
@@ -172,8 +178,9 @@
   <section class="band rule">
     <div class="wrap">
       <h2 class="mark">Show, don't explain</h2>
-      <p class="body">Halfway through production I set one rule for every line: the player notices what's wrong and draws the conclusion. A line describes what you see and stops there. A few of the rewrites, translated from the original Portuguese:</p>
+      <p class="body">Halfway through production I set one rule for every line: the player notices what's wrong and draws the conclusion. A line describes what you see and stops there, and when something strange happens, the protagonist explains it away ("Locked? ...Must have been the wind."). A few of the rewrites, translated from the original Portuguese:</p>
       <div class="edits">
+        <div class="edit"><span class="was">"Everything's dark... I need to turn the power on at the pole. Someone switched off the breaker."</span><span class="arrow" aria-hidden="true">&gt;</span><span class="now">"Everything's dark... Last time I came, grandma was waiting for me at the gate."</span><span class="why">Someone did switch it off. Nobody says so. A memory does more than the clue.</span></div>
         <div class="edit"><span class="was">"There was someone... walking past the window."</span><span class="arrow" aria-hidden="true">&gt;</span><span class="now">"What was that?"</span><span class="why">You saw it. The game doesn't need to tell you what you saw.</span></div>
         <div class="edit"><span class="was">"Okay. Someone's messing with me."</span><span class="arrow" aria-hidden="true">&gt;</span><span class="now">"...Out back."</span><span class="why">The knocks already said it. The line only points at where they came from.</span></div>
         <div class="edit"><span class="was">"They hung up."</span><span class="arrow" aria-hidden="true">&gt;</span><span class="now">"...Hello?"</span><span class="why">Silence on the line is scarier than a fact about it.</span></div>
@@ -186,15 +193,19 @@
     <div class="wrap">
       <h2 class="mark">Scoped to ship</h2>
       <p class="body">Two production rules kept the scope honest: objects appear and disappear instead of animating, and anything that needed a rare asset or a big system got replaced by sound, light or a simpler beat.</p>
-      <div class="scroll" style="margin-top:28px">
+      <div class="pair">
+        <figure><div class="shot r169"><img src="assets/bagman/stove.webp" alt="The stove outlined as interactive, with the prompt to put the water on to boil" loading="lazy" width="1600" height="900"></div><figcaption class="cap">Look at the stove: it gets a thin outline and a single prompt.</figcaption></figure>
+        <figure><div class="shot r169"><img src="assets/bagman/coffee.webp" alt="A kettle on the stove with a Making coffee progress bar" loading="lazy" width="1600" height="900"></div><figcaption class="cap">Press E and the kettle simply appears while a bar fills. No animation needed.</figcaption></figure>
+      </div>
+      <div class="scroll" style="margin-top:36px">
         <table class="stack">
           <thead><tr><th>Planned</th><th>Shipped</th><th>Why</th></tr></thead>
           <tbody>
-            <tr><td data-l="Planned">Hiding in a wardrobe, as a staged cutscene</td><td data-l="Shipped" class="hi">Locking yourself in grandma's bedroom while he walks the hallway outside</td><td data-l="Why">Footsteps, the doorknob, then silence. Just as scary, a fraction of the cost.</td></tr>
-            <tr><td data-l="Planned">The reveal in the backyard</td><td data-l="Shipped" class="hi">The reveal on the road, with him walking toward you</td><td data-l="Why">Spatial logic: you run away from him, back to the house where your car key is.</td></tr>
-            <tr><td data-l="Planned">A face pressed to the kitchen window while the coffee brews</td><td data-l="Shipped" class="hi">No scare at all: making coffee became a breather</td><td data-l="Why">First softened to a distant figure so intensity could build, then cut when it read too dark. The game needed a pause before it tightens.</td></tr>
+            <tr><td data-l="Planned">A third act of footsteps on the roof, breaking glass, hiding in grandma's bedroom and a hunt for the car key</td><td data-l="Shipped" class="hi">A flashlight search of the dark house, room by room</td><td data-l="Why">With three days left, I rebuilt the act around a mechanic players already knew. It reuses the room-recording bar from act one: first you film the rooms, then you check them for someone.</td></tr>
+            <tr><td data-l="Planned">The reveal in the backyard</td><td data-l="Shipped" class="hi">The reveal on the road, right behind you at the power pole</td><td data-l="Why">Spatial logic: you run away from him, and the player decides where to, the house or the car.</td></tr>
+            <tr><td data-l="Planned">A face pressed to the kitchen window while the coffee brews</td><td data-l="Shipped" class="hi">No scare at all: making coffee became a breather</td><td data-l="Why">The game needed somewhere to breathe before it tightens. A calm stretch is what makes the next scare land.</td></tr>
             <tr><td data-l="Planned">A neighbor, a village store, a radio call</td><td data-l="Shipped" class="hi">Cut</td><td data-l="Why">They carried no weight in the story. The focus stayed on psychological horror.</td></tr>
-            <tr><td data-l="Planned">A wood-burning stove with fire</td><td data-l="Shipped" class="hi">A regular stove where the kettle appears, boils and disappears</td><td data-l="Why">Same moment, no fire effect, and an asset that actually existed.</td></tr>
+            <tr><td data-l="Planned">A wood-burning stove with fire</td><td data-l="Shipped" class="hi">A regular stove where the kettle appears and disappears</td><td data-l="Why">Same moment, no fire effect, and an asset that actually existed.</td></tr>
           </tbody>
         </table>
       </div>
@@ -210,7 +221,7 @@
       <div><h2 class="mark">Lesson learned</h2><p class="pull">In horror, my job isn't to show more. It's to choose what to hold back.</p></div>
       <div class="body">
         <p>BAGMAN was the first game I planned as a tension curve before a feature list. Looking back at every revision, almost all of them went the same way: the scarier version had less in it.</p>
-        <p>A figure far away instead of a face at the window. Footsteps behind a locked door instead of a cutscene. A line of dialogue that stops before the conclusion.</p>
+        <p>A figure far away instead of a face at the window. A coffee break with no scare at all, so the next one lands harder. A line of dialogue that stops before the conclusion. And when time ran short, a third act rebuilt around a mechanic the player already knew, instead of new systems.</p>
         <p>Each cut made the game cheaper to build and better to play. That's the habit I'm taking into the next chapter.</p>
       </div>
     </div>
@@ -245,28 +256,31 @@
 
   /* Tension curve */
   const beats = [
-    { n: 'Arrival', t: 1, lvl: 'Low', builds: 'Small wrong details: the main breaker is off, the gate is tied shut, someone else’s traces in the house.', peak: '' },
-    { n: 'Coffee', t: 0.8, lvl: 'Low, a breather', builds: 'Routine, and the daylight going down. Nothing happens, on purpose.', peak: '' },
-    { n: 'Trash', t: 2, lvl: 'Medium', builds: 'The house gets dark. The back door you left open is now locked.', peak: '' },
-    { n: 'TV', t: 2.7, lvl: 'Medium', builds: 'The TV turned itself on. You fix the antenna and sit down.', peak: 'A figure walks past the window while you’re sitting.' },
-    { n: 'Phone', t: 3.3, lvl: 'Medium-high', builds: 'Breathing on the line, the dog barking out front, knocks at the back door.', peak: 'A figure at the gate, under the streetlight.' },
-    { n: 'Blackout', t: 4.3, lvl: 'High', builds: 'Darkness, a flashlight, and a reason to leave the house.', peak: 'The reveal: him, on the road, walking toward you.' },
-    { n: 'Hiding', t: 4.1, lvl: 'High', builds: 'Footsteps on the roof, breaking glass, the doorknob turning, then silence.', peak: 'Sound only. You never see him.' },
-    { n: 'The key', t: 3.8, lvl: 'High', builds: 'A dark house. The dog’s collar where your car key used to be.', peak: '' },
-    { n: 'Escape', t: 5, lvl: 'Maximum', builds: 'The bathroom door, jammed the whole game, bursts open behind you.', peak: 'The chase to the car.' },
-    { n: 'The car', t: 1.3, lvl: 'False relief', builds: 'The engine fails twice, gravel crunches behind you, then the radio plays.', peak: 'The back seat.' }
+    { n: 'Arrival', t: 1, lvl: 'Low', builds: 'The power is off at the pole and nobody says why. Fresh food in the dog’s bowl, a cigarette butt, grandma’s bed rumpled.', peak: '', img: 'exterior', cap: '17:39, power back on. From outside, the house still looks welcoming.' },
+    { n: 'Coffee', t: 0.8, lvl: 'Low, a breather', builds: 'You put water on for coffee while the daylight goes down. Nothing happens, on purpose.', peak: '', img: 'coffee', cap: 'The breather. A bar fills while the kettle boils.' },
+    { n: 'Trash', t: 2, lvl: 'Medium', builds: 'You take the trash out back. The back door you left open locks itself. “Must have been the wind.”', peak: '' },
+    { n: 'TV', t: 2.7, lvl: 'Medium', builds: 'The TV is on, all static. You fix the antenna and sit down to watch.', peak: 'Someone walks slowly past the front window.', img: 'window', cap: 'The first glimpse, through the front window.' },
+    { n: 'Phone', t: 3.4, lvl: 'Medium-high', builds: 'The phone rings: only breathing. Then the dog starts barking out front and won’t stop.', peak: 'You open the door, the barking stops, and someone is standing at the gate under the streetlight.', img: 'gate', cap: 'Under the streetlight, out by the gate.' },
+    { n: 'Blackout', t: 3.9, lvl: 'High', builds: 'Knocks at the back door. Then the power dies. With a flashlight you check every room: nobody. But the dog’s collar is on the guest room floor.', peak: '' },
+    { n: 'The pole', t: 4.5, lvl: 'High', builds: 'You pocket the car key and go out to switch the power back on. “It’ll be quick.”', peak: 'The lights come back and he’s on the road, right behind you. Run for the house, or gamble on the car.' },
+    { n: 'Escape', t: 5, lvl: 'Maximum', builds: 'Back inside, the back door is ajar again. In the hallway, the bathroom door, jammed all game, bursts open.', peak: 'The chase to the car. Closed doors don’t stop him.' },
+    { n: 'The car', t: 1.3, lvl: 'False relief', builds: 'The engine fails twice and gravel crunches behind you. Third try, it starts and the radio plays. “I made it... I made it.”', peak: 'The back seat.', img: 'car', cap: '18:42. False relief, seconds before the back seat.' }
   ];
   const svg = document.getElementById('curve');
   const chips = document.getElementById('beats');
   const card = document.getElementById('beat-card');
-  let cur = 5;
+  let cur = 4;
   chips.innerHTML = beats.map((b, i) => `<button class="beat" type="button" aria-pressed="false" data-i="${i}"><b>${i + 1}</b>${b.n}</button>`).join('');
   const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  const last = beats.length - 1;
   const renderCard = () => {
     const b = beats[cur];
-    card.innerHTML = `<div><h3>${cur + 1}. ${esc(b.n)}</h3><p class="lvl">Tension: ${esc(b.lvl)}</p></div>
-      <dl style="margin:0"><dt>What builds it</dt><dd>${esc(b.builds)}</dd></dl>
-      <dl style="margin:0"><dt>Peak</dt><dd>${b.peak ? esc(b.peak) : 'None. This stretch only builds.'}</dd></dl>`;
+    const media = b.img
+      ? `<figure class="beat-shot"><img src="assets/bagman/${b.img}.webp" alt="${esc(b.cap)}"><figcaption>${esc(b.cap)}</figcaption></figure>`
+      : `<div class="beat-shot empty"><span>No still for this one. It plays better in motion.</span></div>`;
+    card.innerHTML = `${media}<div class="beat-text"><h3>${cur + 1}. ${esc(b.n)}</h3><p class="lvl">Tension: ${esc(b.lvl)}</p>
+      <dl><dt>What builds it</dt><dd>${esc(b.builds)}</dd></dl>
+      <dl><dt>Scare</dt><dd>${b.peak ? esc(b.peak) : 'None. This stretch only builds.'}</dd></dl></div>`;
     chips.querySelectorAll('.beat').forEach((c, i) => c.setAttribute('aria-pressed', String(i === cur)));
   };
   const draw = () => {
@@ -286,9 +300,9 @@
     }
     const base = H - bot;
     const grid = [1, 3, 5].map((t) => `<line x1="${left}" x2="${W}" y1="${y(t)}" y2="${y(t)}" stroke="rgba(237,234,227,.1)"/>`).join('');
-    const peaks = beats.map((b, i) => b.peak && i !== 9 ? `<circle cx="${pts[i][0]}" cy="${pts[i][1]}" r="7" fill="#000" stroke="#D7322A" stroke-width="3"/>` : '').join('');
-    const sel = `<line x1="${pts[cur][0]}" x2="${pts[cur][0]}" y1="${pts[cur][1]}" y2="${base}" stroke="var(--acc)" stroke-dasharray="3 4"/><circle cx="${pts[cur][0]}" cy="${pts[cur][1]}" r="${beats[cur].peak && cur !== 9 ? 11 : 7}" fill="none" stroke="var(--acc)" stroke-width="2"/>`;
-    const dots = pts.map((p, i) => beats[i].peak && i !== 9 ? '' : `<circle cx="${p[0]}" cy="${p[1]}" r="4.5" fill="var(--acc)"/>`).join('');
+    const peaks = beats.map((b, i) => b.peak && i !== last ? `<circle cx="${pts[i][0]}" cy="${pts[i][1]}" r="7" fill="#000" stroke="#D7322A" stroke-width="3"/>` : '').join('');
+    const sel = `<line x1="${pts[cur][0]}" x2="${pts[cur][0]}" y1="${pts[cur][1]}" y2="${base}" stroke="var(--acc)" stroke-dasharray="3 4"/><circle cx="${pts[cur][0]}" cy="${pts[cur][1]}" r="${beats[cur].peak && cur !== last ? 11 : 7}" fill="none" stroke="var(--acc)" stroke-width="2"/>`;
+    const dots = pts.map((p, i) => beats[i].peak && i !== last ? '' : `<circle cx="${p[0]}" cy="${p[1]}" r="4.5" fill="var(--acc)"/>`).join('');
     const backSeat = `<circle cx="${end[0] - 6}" cy="${end[1] + 6}" r="7" fill="#000" stroke="#D7322A" stroke-width="3"/>` + (W < 520 ? '' : `<text x="${end[0] - 20}" y="${end[1] + 10}" text-anchor="end" style="fill:var(--ink)">Back seat</text>`);
     svg.innerHTML = `<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9A86C" stop-opacity=".42"/><stop offset="1" stop-color="#D9A86C" stop-opacity="0"/></linearGradient></defs>${grid}<path d="${d} L${W - 4},${base} L0,${base} Z" fill="url(#g)"/><path d="${d}" fill="none" stroke="var(--acc)" stroke-width="2.5"/>${sel}${dots}${peaks}${backSeat}`;
   };
@@ -299,6 +313,7 @@
     renderCard(); draw();
   });
   renderCard();
+  setTimeout(() => beats.forEach((b) => { if (b.img) { const im = new Image(); im.src = `assets/bagman/${b.img}.webp`; } }), 2500);
   const curveObserver = new ResizeObserver(draw);
   curveObserver.observe(svg);
 }
