@@ -1,6 +1,6 @@
 
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Brift: Placa Preta, a case study</title><meta name="claude:search" content="Case study of a two-player online drift racing game on a Brazilian mountain road at night. Covers the design pillars, a playable top-down drift toy in the browser, the switch from button drift to grounded handling, the chase camera, online play between two friends, the night art direction and a scope table. Black page with violet headings and purple night stills."><meta name="description" content="Brift: Placa Preta: a two-player online drift racing game made solo in 7 days in Unreal Engine 5. Grounded handling, a calm chase camera, ramming your friend and what got cut to ship."><meta property="og:title" content="Brift: Placa Preta, a case study"><meta property="og:description" content="Brift: Placa Preta: a two-player online drift racing game made solo in 7 days in Unreal Engine 5. Grounded handling, a calm chase camera, ramming your friend and what got cut to ship."><meta property="og:type" content="website"><meta property="og:url" content="https://kawan-vask.link/brift"><meta property="og:image" content="https://kawan-vask.link/assets/brift/og.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#000000"><link rel="icon" href="assets/site/favicon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,300..800&family=JetBrains+Mono:wght@400..800&family=VT323&display=swap"><link rel="stylesheet" href="assets/css/site.css">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Brift: Placa Preta, a case study</title><meta name="claude:search" content="Case study of a two-player online drift racing game on a Brazilian mountain road at night. Covers the design pillars, the switch from button drift to grounded handling, the chase camera, online play between two friends, the night art direction and a scope table. Black page with violet headings and purple night stills."><meta name="description" content="Brift: Placa Preta: a two-player online drift racing game made solo in 7 days in Unreal Engine 5. Grounded handling, a calm chase camera, ramming your friend and what got cut to ship."><meta property="og:title" content="Brift: Placa Preta, a case study"><meta property="og:description" content="Brift: Placa Preta: a two-player online drift racing game made solo in 7 days in Unreal Engine 5. Grounded handling, a calm chase camera, ramming your friend and what got cut to ship."><meta property="og:type" content="website"><meta property="og:url" content="https://kawan-vask.link/brift"><meta property="og:image" content="https://kawan-vask.link/assets/brift/og.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#000000"><link rel="icon" href="assets/site/favicon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,300..800&family=JetBrains+Mono:wght@400..800&family=VT323&display=swap"><link rel="stylesheet" href="assets/css/site.css">
 <style>
 .t-brift{--on-acc:#0B0820}
 .phero .bg img{object-position:68% 50%}
@@ -27,38 +27,6 @@
 .traits li::before{content:"";width:8px;height:8px;margin-top:.62em;border-radius:50%;background:var(--acc)}
 .traits strong{color:var(--ink)}
 
-/* The drift toy */
-.toy{margin-top:36px;border:1px solid var(--line2);border-radius:var(--r);overflow:hidden;background:#05040A}
-.toy-stage{position:relative;aspect-ratio:16/8;touch-action:none;outline:none;cursor:pointer}
-.toy-stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.toy-stage:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
-.toy-start{position:absolute;inset:0;display:grid;place-items:center;background:rgba(5,4,10,.55);border:0;color:var(--ink);font:650 16px var(--mono);cursor:pointer;width:100%}
-.toy-start[hidden]{display:none}
-.toy-start span{border:1px solid var(--acc);background:#000;border-radius:999px;padding:14px 24px}
-.toy-start:hover span{background:var(--acc);color:var(--on-acc)}
-.toy-hud{position:absolute;right:16px;bottom:12px;display:flex;align-items:flex-end;gap:10px;font-family:"VT323",var(--mono);color:#F4F1FF;text-shadow:0 2px 0 #000;pointer-events:none}
-.toy-hud small{display:block;font-size:18px;line-height:1;text-align:center}
-.toy-hud b{display:block;font-weight:400;font-size:52px;line-height:.85;min-width:2.1ch;text-align:right}
-.toy-hud i{display:block;width:9px;height:52px;background:rgba(255,255,255,.14);position:relative}
-.toy-hud i::after{content:"";position:absolute;left:0;right:0;bottom:0;height:var(--emb,0%);background:var(--acc2)}
-.toy-tag{position:absolute;left:14px;top:12px;display:flex;flex-wrap:wrap;gap:8px;pointer-events:none}
-.toy-tag span{font:600 13px var(--mono);background:rgba(0,0,0,.66);border:1px solid var(--line);padding:5px 11px;border-radius:999px;color:var(--mute)}
-.toy-tag .on{color:#000;background:var(--acc);border-color:var(--acc)}
-.toy-ui{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 24px;align-items:center;padding:16px 20px 18px;border-top:1px solid var(--line)}
-.keys{margin:0;font-size:14px;color:var(--mute)}
-.keys kbd{font:600 12px var(--mono);border:1px solid var(--line2);border-radius:6px;padding:1px 6px;color:var(--ink)}
-.assist{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font:600 13px var(--mono);color:var(--mute)}
-.assist button{min-height:38px;padding:6px 13px;border-radius:999px;border:1px solid var(--line2);background:none;color:var(--mute);font:600 13px var(--mono);cursor:pointer}
-.assist button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--on-acc)}
-.pad{display:none;grid-column:1/-1;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-.pad button{min-height:58px;border-radius:14px;border:1px solid var(--line2);background:#0B0A12;color:var(--ink);font:650 14px var(--mono);touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
-.pad button.on{background:var(--acc);border-color:var(--acc);color:var(--on-acc)}
-.pad .hb.on{background:var(--acc2);border-color:var(--acc2)}
-.toy-note{grid-column:1/-1;font-size:14px;color:var(--faint);margin:0}
-@media (hover:none),(pointer:coarse){.pad{display:grid}.keys{display:none}}
-@media (max-width:720px){.pad{display:grid}}
-@media (max-width:720px){.toy-stage{aspect-ratio:4/3.4}.toy-ui{grid-template-columns:minmax(0,1fr)}.toy-hud b{font-size:42px}.toy-hud i{height:42px}}
-.toy-stage.loose{cursor:default}
 td.hi{color:var(--ink)}
 </style>
 </head>
@@ -101,27 +69,6 @@ td.hi{color:var(--ink)}
       <div class="card"><h3>Drift is the fuel</h3><p>Sliding through a corner fills a momentum bar, and the bar raises your top speed. Stop drifting for three seconds and it starts to drain. Taking the corners clean is how you fall behind.</p></div>
       <div class="card"><h3>Grounded, not arcade</h3><p>The rear tires lose grip and you catch the slide with throttle and counter-steer, with CarX Drift Racing as my reference. Not real enough to stop being fun, not arcade enough to stop asking for skill.</p></div>
       <div class="card"><h3>Chaos between friends</h3><p>The other car is the obstacle. Shove it into the wall, and a hit while you're drifting lands twice as hard. But every hit pushes you back as well.</p></div>
-    </div>
-  </section>
-
-  <section class="band rule" aria-labelledby="toy-h">
-    <div class="wrap">
-      <h2 class="mark" id="toy-h">Catch the slide yourself</h2>
-      <p class="body">A top-down, simplified version of the handling in the game: two axles with their own grip, a handbrake that lets the rear go, and throttle that keeps it sliding. Pull the handbrake into a turn, then hold the angle with throttle and counter-steer. Watch the front wheels: the assist turns them into the slide. Every second sideways fills the momentum bar.</p>
-      <div class="toy">
-        <div class="toy-stage" id="toy" tabindex="0" role="application" aria-label="Drift toy. Arrow keys or W A S D to drive, Space for the handbrake.">
-          <canvas id="toy-c"></canvas>
-          <div class="toy-tag" aria-hidden="true"><span id="t-drift">Drift</span><span id="t-angle">Angle 0°</span><span id="t-best">Longest 0.0 s</span></div>
-          <div class="toy-hud" aria-hidden="true"><div><small>Km/h</small><b id="t-kmh">0</b></div><i id="t-bar"></i></div>
-          <button class="toy-start" type="button" id="toy-start"><span>Click to drive</span></button>
-        </div>
-        <div class="toy-ui">
-          <p class="keys"><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> or arrows to drive · <kbd>Space</kbd> handbrake · <kbd>R</kbd> reset · <kbd>Esc</kbd> to stop</p>
-          <div class="assist" role="group" aria-label="Counter-steer assist"><span>Counter-steer assist</span><button type="button" data-a="0" aria-pressed="false">Off</button><button type="button" data-a="0.6" aria-pressed="true">Medium</button><button type="button" data-a="1" aria-pressed="false">Strong</button></div>
-          <div class="pad" aria-label="Touch controls"><button type="button" data-k="left" aria-label="Steer left">&#9664;</button><button type="button" data-k="right" aria-label="Steer right">&#9654;</button><button type="button" class="hb" data-k="hb">Handbrake</button><button type="button" data-k="gas">Gas</button></div>
-          <p class="toy-note">Medium is what the game ships with: enough help to hold a drift on a keyboard, with the timing still up to you. The toy is a simplified 2D version built from my design doc's values; the game's final tuning is different.</p>
-        </div>
-      </div>
     </div>
   </section>
 
@@ -243,204 +190,6 @@ td.hi{color:var(--ink)}
       spBar.style.setProperty('--emb', emb.toFixed(0) + '%');
     }, 600);
   }
-
-  /* Drift toy: a 2D version of the game's two-axle handling (starting values from the design doc) */
-  const stage = document.getElementById('toy');
-  const cv = document.getElementById('toy-c');
-  const ctx = cv.getContext('2d');
-  if (!ctx.roundRect) ctx.roundRect = function (x, y, w, h) { this.rect(x, y, w, h); };
-  const start = document.getElementById('toy-start');
-  const kmhEl = document.getElementById('t-kmh'), barEl = document.getElementById('t-bar');
-  const driftEl = document.getElementById('t-drift'), angEl = document.getElementById('t-angle'), bestEl = document.getElementById('t-best');
-  const P = { vMaxBase: 2500, vMaxEmb: 3000, acc: 1400, brake: 3500, drag: 500, vRev: 700,
-    steerLow: 40, steerHigh: 10, steerMax: 55, assist: 0.6, a: 140, b: 130, cF: 5000, cR: 5500,
-    gripF: 520, gripR: 560, inertia: 14000, hbGrip: 0.2, hbBrake: 500, accGrip: 0.6,
-    steerRate: 8, throttleRate: 5, vMinDyn: 150, vFullDyn: 400, latGrip: 10,
-    driftMinV: 900, driftMinAng: 15, spinAng: 110, tolerance: 0.35, embGain: 25, embLoss: 12, embWait: 3 };
-  const LOT = { w: 14000, h: 9000 };                         // cm
-  const cones = [];
-  for (const cx of [-2100, 2100]) for (let i = 0; i < 10; i++) { const a = i / 10 * Math.PI * 2; cones.push([cx + Math.cos(a) * 900, Math.sin(a) * 900]); }
-  for (let i = -5; i <= 5; i++) cones.push([i * 1100, -2900], [i * 1100 + 550, 2900]);
-  const fin = (cur, tgt, dt, spd) => spd <= 0 ? tgt : cur + (tgt - cur) * Math.min(1, dt * spd);
-  const finC = (cur, tgt, dt, spd) => { const d = tgt - cur, s = spd * dt; return Math.abs(d) <= s ? tgt : cur + Math.sign(d) * s; };
-  const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
-  const D2R = Math.PI / 180;
-  let car, marks, smoke, best = 0;
-  const reset = () => {
-    car = { x: 0, y: 600, th: -Math.PI / 2, vx: 0, vy: 0, w: 0, steer: 0, thr: 0, delta: 0, beta: 0, emb: 0, drifting: false,
-      tDrift: 0, tOut: 0, tNoDrift: 0, camX: 0, camY: 0 };
-    marks = []; smoke = [];
-  };
-  reset();
-  const keys = { up: false, down: false, left: false, right: false, hb: false };
-  const touch = { gas: false, left: false, right: false, hb: false };
-
-  const step = (dt) => {
-    const c = car;
-    const steerIn = (keys.right || touch.right ? 1 : 0) - (keys.left || touch.left ? 1 : 0);
-    const gas = keys.up || touch.gas ? 1 : 0, brk = keys.down ? 1 : 0, hb = keys.hb || touch.hb;
-    const fx = Math.cos(c.th), fy = Math.sin(c.th), rx = -fy, ry = fx;
-    let vF = c.vx * fx + c.vy * fy, vL = c.vx * rx + c.vy * ry;
-    c.steer = fin(c.steer, steerIn, dt, P.steerRate);
-    c.thr = fin(c.thr, gas, dt, P.throttleRate);
-    c.beta = vF > 50 ? Math.atan2(vL, vF) / D2R : 0;
-    const mix = clamp((vF - P.vMinDyn) / (P.vFullDyn - P.vMinDyn), 0, 1);
-    const range = P.steerLow + (P.steerHigh - P.steerLow) * clamp(Math.abs(vF) / P.vMaxBase, 0, 1);
-    c.delta = clamp(P.assist * c.beta * mix + c.steer * range, -P.steerMax, P.steerMax);
-    const vMax = P.vMaxBase + (P.vMaxEmb - P.vMaxBase) * c.emb / 100;
-    if (gas) vF = vF < vMax ? Math.min(vF + P.acc * dt, vMax) : fin(vF, vMax, dt, 1.5);
-    else if (brk) vF = vF > 50 ? vF - P.brake * dt : Math.max(vF - P.acc * 0.5 * dt, -P.vRev);
-    else vF = finC(vF, 0, dt, P.drag);
-    if (hb && vF > 0) vF = Math.max(vF - P.hbBrake * dt, 0);
-    const d = c.delta * D2R;
-    const gripR = P.gripR * (1 + (P.accGrip - 1) * c.thr) * (hb ? P.hbGrip : 1);
-    let wDyn = c.w, vLDyn = vL;
-    if (mix > 0) {
-      const vxx = Math.max(vF, P.vMinDyn);
-      const aF = Math.atan2(vL + c.w * P.a, vxx) - d, aR = Math.atan2(vL - c.w * P.b, vxx);
-      const FyF = clamp(-aF * P.cF, -P.gripF, P.gripF), FyR = clamp(-aR * P.cR, -gripR, gripR);
-      vF += -FyF * Math.sin(d) * dt;
-      vLDyn = vL + (FyF * Math.cos(d) + FyR) * dt;
-      wDyn = c.w + (FyF * Math.cos(d) * P.a - FyR * P.b) / P.inertia * dt;
-    }
-    const wCin = vF * Math.tan(d) / (P.a + P.b), vLCin = fin(vL, 0, dt, P.latGrip);
-    c.w = wCin + (wDyn - wCin) * mix;
-    vL = vLCin + (vLDyn - vLCin) * mix;
-    c.vx = fx * vF + rx * vL; c.vy = fy * vF + ry * vL;
-    c.th += c.w * dt;
-    c.x += c.vx * dt; c.y += c.vy * dt;
-    const hw = LOT.w / 2 - 300, hh = LOT.h / 2 - 300;           // rock walls: bounce off, lose speed
-    if (Math.abs(c.x) > hw) { c.x = Math.sign(c.x) * hw; c.vx *= -0.3; c.vy *= 0.6; }
-    if (Math.abs(c.y) > hh) { c.y = Math.sign(c.y) * hh; c.vy *= -0.3; c.vx *= 0.6; }
-    // Drift is measured, not switched on
-    const speed = Math.hypot(c.vx, c.vy), ab = Math.abs(c.beta);
-    const cond = vF > 0 && speed >= P.driftMinV && ab >= P.driftMinAng && ab < P.spinAng;
-    if (cond) {
-      if (!c.drifting) { c.drifting = true; c.tDrift = 0; }
-      c.tOut = 0; c.tDrift += dt; c.tNoDrift = 0; c.emb = Math.min(100, c.emb + P.embGain * dt);
-      if (c.tDrift > best) best = c.tDrift;
-    } else if (c.drifting) {
-      c.tOut += dt;
-      if (c.tOut > P.tolerance || ab >= P.spinAng) c.drifting = false;
-    }
-    if (!c.drifting) { c.tNoDrift += dt; if (c.tNoDrift > P.embWait) c.emb = Math.max(0, c.emb - P.embLoss * dt); }
-  };
-
-  /* Drawing */
-  let W = 0, H = 0, DPR = 1, scale = 1;
-  const fit = () => {
-    const r = stage.getBoundingClientRect();
-    DPR = Math.min(2, window.devicePixelRatio || 1);
-    W = r.width; H = r.height; cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
-    scale = W / (W < 600 ? 3400 : 4800);                       // px per cm: about 34 m or 48 m across
-  };
-  const rear = (side) => { const c = car, fx = Math.cos(c.th), fy = Math.sin(c.th); return [c.x - fx * P.b + -fy * side * 80, c.y - fy * P.b + fx * side * 80]; };
-  const front = (side) => { const c = car, fx = Math.cos(c.th), fy = Math.sin(c.th); return [c.x + fx * P.a + -fy * side * 80, c.y + fy * P.a + fx * side * 80]; };
-  let lastMark = null;
-  const effects = (dt) => {
-    if (car.drifting) {
-      const l = rear(-1), r = rear(1);
-      if (lastMark) marks.push([lastMark[0], lastMark[1], l, r]);
-      lastMark = [l, r];
-      if (marks.length > 900) marks.splice(0, marks.length - 900);
-      if (Math.random() < 0.7) for (const p of [l, r]) smoke.push({ x: p[0], y: p[1], r: 40 + Math.random() * 40, life: 0, max: 1.6 + Math.random() });
-    } else lastMark = null;
-    for (const s of smoke) { s.life += dt; s.r += 90 * dt; }
-    smoke = smoke.filter((s) => s.life < s.max).slice(-220);
-  };
-  const draw = () => {
-    const c = car;
-    c.camX = fin(c.camX, c.x + c.vx * 0.35, 1 / 60, 4); c.camY = fin(c.camY, c.y + c.vy * 0.35, 1 / 60, 4);
-    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-    ctx.fillStyle = '#07060C'; ctx.fillRect(0, 0, W, H);
-    ctx.save();
-    ctx.translate(W / 2, H / 2); ctx.scale(scale, scale); ctx.translate(-c.camX, -c.camY);
-    // asphalt lot with a faint grid
-    ctx.fillStyle = '#1A1726'; ctx.fillRect(-LOT.w / 2, -LOT.h / 2, LOT.w, LOT.h);
-    ctx.strokeStyle = 'rgba(160,150,220,.06)'; ctx.lineWidth = 2 / scale;
-    ctx.beginPath();
-    for (let x = -LOT.w / 2; x <= LOT.w / 2; x += 500) { ctx.moveTo(x, -LOT.h / 2); ctx.lineTo(x, LOT.h / 2); }
-    for (let y = -LOT.h / 2; y <= LOT.h / 2; y += 500) { ctx.moveTo(-LOT.w / 2, y); ctx.lineTo(LOT.w / 2, y); }
-    ctx.stroke();
-    ctx.strokeStyle = 'rgba(255,196,60,.55)'; ctx.lineWidth = 14;          // double yellow line
-    ctx.beginPath(); for (const y of [-3800, 3800]) { ctx.moveTo(-LOT.w / 2 + 600, y - 14); ctx.lineTo(LOT.w / 2 - 600, y - 14); ctx.moveTo(-LOT.w / 2 + 600, y + 14); ctx.lineTo(LOT.w / 2 - 600, y + 14); } ctx.stroke();
-    ctx.strokeStyle = '#2A2440'; ctx.lineWidth = 260;                      // rock walls
-    ctx.strokeRect(-LOT.w / 2 + 130, -LOT.h / 2 + 130, LOT.w - 260, LOT.h - 260);
-    // skid marks
-    ctx.strokeStyle = 'rgba(4,3,8,.7)'; ctx.lineWidth = 24; ctx.lineCap = 'round';
-    ctx.beginPath();
-    for (const m of marks) { ctx.moveTo(m[0][0], m[0][1]); ctx.lineTo(m[2][0], m[2][1]); ctx.moveTo(m[1][0], m[1][1]); ctx.lineTo(m[3][0], m[3][1]); }
-    ctx.stroke();
-    // cones
-    for (const [x, y] of cones) { ctx.fillStyle = '#FF4B3A'; ctx.beginPath(); ctx.arc(x, y, 26, 0, 7); ctx.fill(); ctx.fillStyle = '#FFE9E0'; ctx.beginPath(); ctx.arc(x, y, 9, 0, 7); ctx.fill(); }
-    // headlight beams
-    const fx = Math.cos(c.th), fy = Math.sin(c.th);
-    ctx.save(); ctx.translate(c.x, c.y); ctx.rotate(c.th);
-    const g = ctx.createRadialGradient(240, 0, 20, 240, 0, 1500);
-    g.addColorStop(0, 'rgba(255,226,150,.42)'); g.addColorStop(1, 'rgba(255,226,150,0)');
-    ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(230, -70); ctx.lineTo(1700, -560); ctx.lineTo(1700, 560); ctx.lineTo(230, 70); ctx.closePath(); ctx.fill();
-    // wheels (front ones show the real steering angle, counter-steer included)
-    const wheel = (x, y, ang) => { ctx.save(); ctx.translate(x, y); ctx.rotate(ang); ctx.fillStyle = '#05040A'; ctx.fillRect(-34, -16, 68, 32); ctx.fillStyle = '#C9A24A'; ctx.fillRect(-34, -4, 68, 8); ctx.restore(); };
-    wheel(P.a, -92, car.delta * D2R); wheel(P.a, 92, car.delta * D2R); wheel(-P.b, -92, 0); wheel(-P.b, 92, 0);
-    // body: the white Chevette, seen from above
-    ctx.fillStyle = '#E7E3F4'; ctx.beginPath(); ctx.roundRect(-241, -78, 482, 156, 30); ctx.fill();
-    ctx.fillStyle = '#1B1830'; ctx.beginPath(); ctx.roundRect(-60, -66, 150, 132, 16); ctx.fill();
-    ctx.fillStyle = '#CFCAE6'; ctx.fillRect(-40, -58, 100, 116);
-    ctx.fillStyle = '#FFF4C8'; ctx.fillRect(224, -66, 14, 30); ctx.fillRect(224, 36, 14, 30);
-    ctx.fillStyle = '#FF2F45'; ctx.fillRect(-244, -68, 10, 32); ctx.fillRect(-244, 36, 10, 32);
-    ctx.restore();
-    // tail light glow
-    const tg = ctx.createRadialGradient(c.x - fx * 260, c.y - fy * 260, 10, c.x - fx * 260, c.y - fy * 260, 260);
-    tg.addColorStop(0, 'rgba(255,40,70,.35)'); tg.addColorStop(1, 'rgba(255,40,70,0)'); ctx.fillStyle = tg; ctx.beginPath(); ctx.arc(c.x - fx * 260, c.y - fy * 260, 260, 0, 7); ctx.fill();
-    // smoke, lit faintly by the night
-    for (const s of smoke) { const a = 0.32 * (1 - s.life / s.max); ctx.fillStyle = `rgba(200,192,235,${a.toFixed(3)})`; ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, 7); ctx.fill(); }
-    ctx.restore();
-  };
-  const hud = () => {
-    kmhEl.textContent = Math.round(Math.hypot(car.vx, car.vy) * 0.036);
-    barEl.style.setProperty('--emb', car.emb.toFixed(0) + '%');
-    driftEl.classList.toggle('on', car.drifting);
-    angEl.textContent = `Angle ${Math.round(Math.abs(car.beta))}°`;
-    bestEl.textContent = `Longest ${best.toFixed(1)} s`;
-  };
-
-  let running = false, visible = false, last = 0, acc = 0, raf = 0;
-  const loop = (t) => {
-    raf = 0;
-    if (!visible) return;
-    const dt = Math.min(0.05, (t - (last || t)) / 1000); last = t;
-    if (running) { acc += dt; while (acc >= 1 / 120) { step(1 / 120); acc -= 1 / 120; } effects(dt); }
-    draw(); hud();
-    if (running) raf = requestAnimationFrame(loop);
-  };
-  const kick = () => { if (!raf && visible) { last = 0; raf = requestAnimationFrame(loop); } };
-  const go = () => { running = true; start.hidden = true; stage.classList.add('loose'); stage.focus({ preventScroll: true }); kick(); };
-  const stop = () => { running = false; Object.keys(keys).forEach((k) => keys[k] = false); Object.keys(touch).forEach((k) => touch[k] = false); start.hidden = false; stage.classList.remove('loose'); };
-  start.addEventListener('click', go);
-  stage.addEventListener('click', (e) => { if (!running && e.target !== start) go(); });
-  const map = { ArrowUp: 'up', KeyW: 'up', ArrowDown: 'down', KeyS: 'down', ArrowLeft: 'left', KeyA: 'left', ArrowRight: 'right', KeyD: 'right', Space: 'hb', ShiftLeft: 'hb', ShiftRight: 'hb' };
-  stage.addEventListener('keydown', (e) => {
-    if (e.code === 'Escape') { stop(); return; }
-    if (!running && (e.code === 'Enter' || e.code === 'Space')) { e.preventDefault(); go(); return; }
-    if (e.code === 'KeyR' && running) { reset(); return; }
-    const k = map[e.code]; if (k && running) { keys[k] = true; e.preventDefault(); }
-  });
-  stage.addEventListener('keyup', (e) => { const k = map[e.code]; if (k) keys[k] = false; });
-  stage.addEventListener('blur', (e) => { Object.keys(keys).forEach((k) => keys[k] = false); if (running && !(e.relatedTarget && e.relatedTarget.closest('.toy'))) stop(); });
-  document.querySelectorAll('.pad button').forEach((b) => {
-    const k = b.dataset.k;
-    const on = (e) => { e.preventDefault(); if (!running) go(); touch[k] = true; b.classList.add('on'); };
-    const off = () => { touch[k] = false; b.classList.remove('on'); };
-    b.addEventListener('pointerdown', on); b.addEventListener('pointerup', off); b.addEventListener('pointerleave', off); b.addEventListener('pointercancel', off);
-    b.addEventListener('contextmenu', (e) => e.preventDefault());
-  });
-  document.querySelectorAll('.assist button').forEach((b) => b.addEventListener('click', () => {
-    P.assist = Number(b.dataset.a);
-    document.querySelectorAll('.assist button').forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
-    if (running) stage.focus({ preventScroll: true });
-  }));
-  new ResizeObserver(() => { fit(); if (!running) { draw(); hud(); } }).observe(stage);
-  new IntersectionObserver((en) => { visible = en[0].isIntersecting; if (visible) kick(); else if (running) stop(); }, { threshold: 0.15 }).observe(stage);
 }
 </script>
 </body></html>
