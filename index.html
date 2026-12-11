@@ -1,6 +1,6 @@
 
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Kawan Vasconcelos, Game Designer</title><meta name="claude:search" content="Portfolio of a game designer and systems designer. Visitors browse four game cards with screenshots, open case studies about their design decisions, watch the YouTube devlog channel and find contact details. Black, cinematic look with a camcorder still behind the intro and gameplay clips that play when a card is hovered."><meta name="description" content="Technical game designer from Brazil. Case studies of BAGMAN, Emberveil, Discharge and Hazy Fall: the feeling each game is built around and the design decisions behind it."><meta property="og:title" content="Kawan Vasconcelos, Game Designer"><meta property="og:description" content="Technical game designer from Brazil. Case studies of BAGMAN, Emberveil, Discharge and Hazy Fall: the feeling each game is built around and the design decisions behind it."><meta property="og:type" content="website"><meta property="og:url" content="https://kawan-vask.link/"><meta property="og:image" content="https://kawan-vask.link/assets/site/og.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#000000"><link rel="icon" href="assets/site/favicon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,300..800&family=JetBrains+Mono:wght@400..800&family=VT323&display=swap"><link rel="stylesheet" href="assets/css/site.css">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Kawan Vasconcelos, Game Designer</title><meta name="claude:search" content="Portfolio of a game designer and systems designer. Visitors browse five game cards with screenshots, open case studies about their design decisions, watch the YouTube devlog channel and find contact details. Black, cinematic look with a camcorder still behind the intro and gameplay clips that play when a card is hovered."><meta name="description" content="Technical game designer from Brazil. Case studies of BAGMAN, Brift, Emberveil, Discharge and Hazy Fall: the feeling each game is built around and the design decisions behind it."><meta property="og:title" content="Kawan Vasconcelos, Game Designer"><meta property="og:description" content="Technical game designer from Brazil. Case studies of BAGMAN, Brift, Emberveil, Discharge and Hazy Fall: the feeling each game is built around and the design decisions behind it."><meta property="og:type" content="website"><meta property="og:url" content="https://kawan-vask.link/"><meta property="og:image" content="https://kawan-vask.link/assets/site/og.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#000000"><link rel="icon" href="assets/site/favicon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,300..800&family=JetBrains+Mono:wght@400..800&family=VT323&display=swap"><link rel="stylesheet" href="assets/css/site.css">
 <style>
 .intro{position:relative;isolation:isolate;overflow:hidden;border-bottom:1px solid var(--line)}
 .stage{position:absolute;top:0;bottom:0;right:0;width:62%;z-index:-1}
@@ -38,7 +38,17 @@
 .lv-meta span{border:1px solid var(--line);border-radius:999px;padding:3px 10px}
 .lv-meta .new{border-color:var(--acc);color:var(--acc)}
 .lv-hint{margin:22px 0 0;font-size:14px;color:var(--faint)}
+/* Odd number of games: the newest one spans the full row, art beside the text */
+.lv-list .feat{grid-column:1/-1}
+.feat .lv{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)}
+.feat .lv-art{aspect-ratio:16/9;border-bottom:0;border-right:1px solid var(--line)}
+.feat .lv-body{padding:28px 32px;justify-content:center}
+.feat .lv-line{font-size:19px}
 @media (max-width:820px){
+ .feat .lv{display:flex}
+ .feat .lv-art{border-right:0;border-bottom:1px solid var(--line)}
+ .feat .lv-body{padding:16px 20px 20px}
+ .feat .lv-line{font-size:17px}
  .stage{display:none}
  .lv-list{grid-template-columns:minmax(0,1fr);gap:18px}
  .lv-art{aspect-ratio:16/9}
@@ -49,12 +59,12 @@
 }
 @media (prefers-reduced-motion:reduce){.lv:hover .lv-art img{transform:none}}
 
-.lessons ol{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 28px;position:relative}
+.lessons ol{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0 26px;position:relative}
 .lessons ol::before{content:"";position:absolute;left:0;right:0;top:8px;border-top:1px solid var(--line2)}
 .lessons li{position:relative;padding-top:38px}
 .lessons li::before{content:"";position:absolute;left:0;top:1px;width:15px;height:15px;border-radius:50%;background:#000;border:3px solid var(--acc)}
 .lessons .when{font:600 14px var(--mono);color:var(--acc);margin:0 0 12px}
-.lessons blockquote{margin:0 0 16px;font-size:18px;line-height:1.5;color:var(--ink)}
+.lessons blockquote{margin:0 0 16px;font-size:17px;line-height:1.5;color:var(--ink)}
 .lessons a{font:600 14px var(--mono);color:var(--mute)}
 @media (max-width:900px){
  .lessons ol{grid-template-columns:minmax(0,1fr);gap:30px}
@@ -76,7 +86,7 @@
 </style>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a><header class="nav"><div class="wrap"><a class="me" href="index.html"><img src="assets/site/avatar.webp" alt="" width="38" height="38">Kawan Vasconcelos</a><button class="menu-btn" aria-expanded="false" aria-controls="site-links">Menu</button><nav aria-label="Main"><ul class="links" id="site-links"><li><a href="bagman.html"><span class="dot" style="--c:#D9A86C"></span>BAGMAN</a></li><li><a href="emberveil.html"><span class="dot" style="--c:#F0B03F"></span>Emberveil</a></li><li><a href="discharge.html"><span class="dot" style="--c:#E5322D"></span>Discharge</a></li><li><a href="hazy-fall.html"><span class="dot" style="--c:#36D7CC"></span>Hazy Fall</a></li><li><a href="resume.html">Resume</a></li><li><a class="cta" href="contact.html">Contact</a></li></ul></nav></div></header>
+<a class="skip" href="#main">Skip to content</a><header class="nav"><div class="wrap"><a class="me" href="index.html"><img src="assets/site/avatar.webp" alt="" width="38" height="38">Kawan Vasconcelos</a><button class="menu-btn" aria-expanded="false" aria-controls="site-links">Menu</button><nav aria-label="Main"><ul class="links" id="site-links"><li><a href="bagman.html"><span class="dot" style="--c:#D9A86C"></span>BAGMAN</a></li><li><a href="brift.html"><span class="dot" style="--c:#9A88FF"></span>Brift</a></li><li><a href="emberveil.html"><span class="dot" style="--c:#F0B03F"></span>Emberveil</a></li><li><a href="discharge.html"><span class="dot" style="--c:#E5322D"></span>Discharge</a></li><li><a href="hazy-fall.html"><span class="dot" style="--c:#36D7CC"></span>Hazy Fall</a></li><li><a href="resume.html">Resume</a></li><li><a class="cta" href="contact.html">Contact</a></li></ul></nav></div></header>
 <main id="main">
 
   <section class="intro">
@@ -89,7 +99,7 @@
       <div class="hero">
         <p class="kicker mark">Technical Game Designer, Bauru, Brazil</p>
         <h1 data-type>I design games around one feeling, then build every system to protect it.</h1>
-        <p class="lead">I'm a game and systems designer with a background in software development. I prototype my own ideas, play them until they work, and cut whatever doesn't serve the player. <strong>Four projects so far</strong>, across GameMaker, Godot and Unreal Engine 5, from pixel-art action to first-person horror.</p>
+        <p class="lead">I'm a game and systems designer with a background in software development. I prototype my own ideas, play them until they work, and cut whatever doesn't serve the player. <strong>Five projects so far</strong>, across GameMaker, Godot and Unreal Engine 5, from pixel-art action to online drift racing and first-person horror.</p>
         <div class="btns">
           <a class="btn solid" href="#projects">See the projects</a>
           <a class="btn" href="https://www.youtube.com/@K-WanDev"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.8 15.1V8.9l5.8 3.1z"/></svg>Watch my devlogs</a>
@@ -102,12 +112,20 @@
     <div class="wrap">
       <h2 class="mark" id="projects">Projects</h2>
       <ol class="lv-list">
-        <li><a class="lv t-bagman" href="bagman.html">
+        <li class="feat"><a class="lv t-bagman" href="bagman.html">
           <span class="lv-art"><img src="assets/bagman/porch.webp" alt="" loading="lazy"></span>
           <span class="lv-body">
             <span class="lv-logo"><img src="assets/bagman/logo.webp" alt="BAGMAN" width="220" height="56"></span>
             <span class="lv-line">An ordinary to-do list at your grandmother's empty farmhouse, slowly going wrong.</span>
             <span class="lv-meta"><span class="new">Newest</span><span>First-person horror</span><span>Unreal Engine 5</span></span>
+          </span>
+        </a></li>
+        <li><a class="lv t-brift" href="brift.html">
+          <span class="lv-art"><img src="assets/brift/drift-poster.webp" alt="" loading="lazy"><video data-hold muted loop playsinline preload="none" src="assets/brift/drift.mp4"></video></span>
+          <span class="lv-body">
+            <span class="lv-logo"><img src="assets/brift/logo.webp" alt="Brift: Placa Preta" width="118" height="56"></span>
+            <span class="lv-line">Drift to stay fast, ram your friend to stay ahead. Online, on a Brazilian mountain road at night.</span>
+            <span class="lv-meta"><span>Online drift racing</span><span>Unreal Engine 5</span><span>2 players</span></span>
           </span>
         </a></li>
         <li><a class="lv t-ember" href="emberveil.html">
@@ -135,7 +153,7 @@
           </span>
         </a></li>
       </ol>
-      <p class="lv-hint">Each card opens a case study of the design decisions behind the game. Hover Emberveil or Hazy Fall to see them in motion.</p>
+      <p class="lv-hint">Each card opens a case study of the design decisions behind the game. Hover Brift, Emberveil or Hazy Fall to see them in motion.</p>
     </div>
   </section>
 
@@ -147,6 +165,7 @@
         <li class="t-hazy"><p class="when">Hazy Fall</p><blockquote>Think about the player experience first. Once that's clear, deciding what belongs in the game gets easy.</blockquote><a href="hazy-fall.html">Read the case study</a></li>
         <li class="t-ember"><p class="when">Emberveil</p><blockquote>Stop designing systems and start designing pressure. The tension lives in scarcity, not in the fighting.</blockquote><a href="emberveil.html">Read the case study</a></li>
         <li class="t-discharge"><p class="when">Discharge</p><blockquote>A design document decides what goes into a game. Only playing it decides whether it stays.</blockquote><a href="discharge.html">Read the case study</a></li>
+        <li class="t-brift"><p class="when">Brift</p><blockquote>Polish the core first. Everything that isn't the core can wait for an update.</blockquote><a href="brift.html">Read the case study</a></li>
         <li class="t-bagman"><p class="when">BAGMAN</p><blockquote>Show, don't explain. The scariest version of almost every moment was the one with less in it.</blockquote><a href="bagman.html">Read the case study</a></li>
       </ol>
     </div>

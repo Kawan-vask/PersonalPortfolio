@@ -1,0 +1,446 @@
+
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Brift: Placa Preta, a case study</title><meta name="claude:search" content="Case study of a two-player online drift racing game on a Brazilian mountain road at night. Covers the design pillars, a playable top-down drift toy in the browser, the switch from button drift to grounded handling, the chase camera, online play between two friends, the night art direction and a scope table. Black page with violet headings and purple night stills."><meta name="description" content="Brift: Placa Preta: a two-player online drift racing game made solo in 7 days in Unreal Engine 5. Grounded handling, a calm chase camera, ramming your friend and what got cut to ship."><meta property="og:title" content="Brift: Placa Preta, a case study"><meta property="og:description" content="Brift: Placa Preta: a two-player online drift racing game made solo in 7 days in Unreal Engine 5. Grounded handling, a calm chase camera, ramming your friend and what got cut to ship."><meta property="og:type" content="website"><meta property="og:url" content="https://kawan-vask.link/brift"><meta property="og:image" content="https://kawan-vask.link/assets/brift/og.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#000000"><link rel="icon" href="assets/site/favicon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,300..800&family=JetBrains+Mono:wght@400..800&family=VT323&display=swap"><link rel="stylesheet" href="assets/css/site.css">
+<style>
+.t-brift{--on-acc:#0B0820}
+.phero .bg img{object-position:68% 50%}
+.phero::before{background:linear-gradient(90deg,#000 0%,rgba(0,0,0,.86) 28%,rgba(0,0,0,.25) 58%,transparent 80%),linear-gradient(0deg,#000 0%,transparent 30%)}
+.phero .plogo{width:min(440px,74%)}
+@media (max-width:720px){.phero::before{background:linear-gradient(0deg,#000 8%,rgba(0,0,0,.66) 50%,rgba(0,0,0,.12))}}
+.speedo{position:absolute;right:clamp(18px,3vw,44px);bottom:clamp(26px,4vw,48px);display:flex;align-items:flex-end;gap:10px;font-family:"VT323",var(--mono);color:#F4F1FF;text-shadow:0 2px 0 #000;pointer-events:none}
+.speedo small{display:block;font-size:22px;line-height:1;text-align:center}
+.speedo b{display:block;font-weight:400;font-size:clamp(56px,6vw,84px);line-height:.85;min-width:2.1ch;text-align:right}
+.speedo i{display:block;width:10px;height:clamp(58px,6.2vw,86px);background:rgba(255,255,255,.14);position:relative}
+.speedo i::after{content:"";position:absolute;left:0;right:0;bottom:0;height:var(--emb,70%);background:var(--acc2);transition:height .4s}
+@media (max-width:720px){.speedo{top:84px;bottom:auto}}
+
+.wide-fig{margin:44px 0 0}
+.pillars{margin-top:44px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:40px}
+.pair figure{margin:0}
+@media (max-width:720px){.pair{grid-template-columns:minmax(0,1fr)}}
+.quote{margin:26px 0 0;padding:18px 0 0 20px;border-left:2px solid var(--acc)}
+.quote p{font:600 18px/1.45 var(--mono);color:var(--ink);margin:0}
+.quote footer{font-size:14px;color:var(--faint);margin-top:10px}
+.traits{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:12px}
+.traits li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:12px;color:var(--mute)}
+.traits li::before{content:"";width:8px;height:8px;margin-top:.62em;border-radius:50%;background:var(--acc)}
+.traits strong{color:var(--ink)}
+
+/* The drift toy */
+.toy{margin-top:36px;border:1px solid var(--line2);border-radius:var(--r);overflow:hidden;background:#05040A}
+.toy-stage{position:relative;aspect-ratio:16/8;touch-action:none;outline:none;cursor:pointer}
+.toy-stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.toy-stage:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
+.toy-start{position:absolute;inset:0;display:grid;place-items:center;background:rgba(5,4,10,.55);border:0;color:var(--ink);font:650 16px var(--mono);cursor:pointer;width:100%}
+.toy-start[hidden]{display:none}
+.toy-start span{border:1px solid var(--acc);background:#000;border-radius:999px;padding:14px 24px}
+.toy-start:hover span{background:var(--acc);color:var(--on-acc)}
+.toy-hud{position:absolute;right:16px;bottom:12px;display:flex;align-items:flex-end;gap:10px;font-family:"VT323",var(--mono);color:#F4F1FF;text-shadow:0 2px 0 #000;pointer-events:none}
+.toy-hud small{display:block;font-size:18px;line-height:1;text-align:center}
+.toy-hud b{display:block;font-weight:400;font-size:52px;line-height:.85;min-width:2.1ch;text-align:right}
+.toy-hud i{display:block;width:9px;height:52px;background:rgba(255,255,255,.14);position:relative}
+.toy-hud i::after{content:"";position:absolute;left:0;right:0;bottom:0;height:var(--emb,0%);background:var(--acc2)}
+.toy-tag{position:absolute;left:14px;top:12px;display:flex;flex-wrap:wrap;gap:8px;pointer-events:none}
+.toy-tag span{font:600 13px var(--mono);background:rgba(0,0,0,.66);border:1px solid var(--line);padding:5px 11px;border-radius:999px;color:var(--mute)}
+.toy-tag .on{color:#000;background:var(--acc);border-color:var(--acc)}
+.toy-ui{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 24px;align-items:center;padding:16px 20px 18px;border-top:1px solid var(--line)}
+.keys{margin:0;font-size:14px;color:var(--mute)}
+.keys kbd{font:600 12px var(--mono);border:1px solid var(--line2);border-radius:6px;padding:1px 6px;color:var(--ink)}
+.assist{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font:600 13px var(--mono);color:var(--mute)}
+.assist button{min-height:38px;padding:6px 13px;border-radius:999px;border:1px solid var(--line2);background:none;color:var(--mute);font:600 13px var(--mono);cursor:pointer}
+.assist button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--on-acc)}
+.pad{display:none;grid-column:1/-1;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.pad button{min-height:58px;border-radius:14px;border:1px solid var(--line2);background:#0B0A12;color:var(--ink);font:650 14px var(--mono);touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.pad button.on{background:var(--acc);border-color:var(--acc);color:var(--on-acc)}
+.pad .hb.on{background:var(--acc2);border-color:var(--acc2)}
+.toy-note{grid-column:1/-1;font-size:14px;color:var(--faint);margin:0}
+@media (hover:none),(pointer:coarse){.pad{display:grid}.keys{display:none}}
+@media (max-width:720px){.pad{display:grid}}
+@media (max-width:720px){.toy-stage{aspect-ratio:4/3.4}.toy-ui{grid-template-columns:minmax(0,1fr)}.toy-hud b{font-size:42px}.toy-hud i{height:42px}}
+.toy-stage.loose{cursor:default}
+td.hi{color:var(--ink)}
+</style>
+</head>
+<body class="t-brift">
+<a class="skip" href="#main">Skip to content</a><header class="nav"><div class="wrap"><a class="me" href="index.html"><img src="assets/site/avatar.webp" alt="" width="38" height="38">Kawan Vasconcelos</a><button class="menu-btn" aria-expanded="false" aria-controls="site-links">Menu</button><nav aria-label="Main"><ul class="links" id="site-links"><li><a href="bagman.html"><span class="dot" style="--c:#D9A86C"></span>BAGMAN</a></li><li><a href="brift.html" aria-current=page><span class="dot" style="--c:#9A88FF"></span>Brift</a></li><li><a href="emberveil.html"><span class="dot" style="--c:#F0B03F"></span>Emberveil</a></li><li><a href="discharge.html"><span class="dot" style="--c:#E5322D"></span>Discharge</a></li><li><a href="hazy-fall.html"><span class="dot" style="--c:#36D7CC"></span>Hazy Fall</a></li><li><a href="resume.html">Resume</a></li><li><a class="cta" href="contact.html">Contact</a></li></ul></nav></div></header>
+<main id="main">
+  <section class="phero">
+    <div class="bg"><img src="assets/brift/hero.webp" alt="" fetchpriority="high"></div>
+    <div class="speedo" aria-hidden="true"><div><small>Km/h</small><b id="speedo">87</b></div><i id="speedo-bar"></i></div>
+    <div class="wrap">
+      <img class="plogo" src="assets/brift/logo.webp" alt="Brift: Placa Preta" width="440" height="209">
+      <p class="pitch">Online drift racing for two friends, on a Brazilian mountain road at night.</p>
+      <div class="btns">
+        <a class="btn solid" data-play data-soon="Coming soon to itch.io" href=""><span class="label">Play on itch.io</span></a>
+        <a class="btn" href="https://www.youtube.com/watch?v=yYozQVcfoTc"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.8 15.1V8.9l5.8 3.1z"/></svg>Watch the devlog</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <dl class="facts">
+      <div class="wide"><dt>My role</dt><dd>Solo: design, car model, handling, online play, level, lighting, sound</dd></div>
+      <div><dt>Engine</dt><dd>Unreal Engine 5</dd></div>
+      <div><dt>Production</dt><dd>7 days</dd></div>
+      <div><dt>Players</dt><dd>2, online</dd></div>
+      <div><dt>Status</dt><dd>Beta 1.0, coming to itch.io</dd></div>
+    </dl>
+  </div>
+
+  <section class="band wrap">
+    <div class="split top">
+      <p class="thesis">In Brift, drifting isn't for style points. It's the only way to stay fast.</p>
+      <div>
+        <p class="lead" style="margin-bottom:1em">Night on a mountain road in Brazil. Two friends race two old Chevettes, one black and one white, from the start line to the finish. Slide through the corners to build speed, and shove your friend into the rock wall whenever you can. First across the line wins, and the host calls the rematch.</p>
+        <p class="body">The plan started much bigger: four classic Brazilian cars, a two-kilometer road, traps and stats. For the first version I kept only the core: <strong>drift, try to beat your friend, and get in their way.</strong> The hit can cost you too.</p>
+      </div>
+    </div>
+    <figure class="wide-fig"><div class="shot r169"><img src="assets/brift/grid.webp" alt="The white and the black Chevette side by side on the double yellow line, headlights on" loading="lazy" width="1600" height="900"></div><figcaption class="cap">Two players, two cars, one road. The host drives the black Chevette and the guest drives the white one.</figcaption></figure>
+    <div class="cols pillars">
+      <div class="card"><h3>Drift is the fuel</h3><p>Sliding through a corner fills a momentum bar, and the bar raises your top speed. Stop drifting for three seconds and it starts to drain. Taking the corners clean is how you fall behind.</p></div>
+      <div class="card"><h3>Grounded, not arcade</h3><p>The rear tires lose grip and you catch the slide with throttle and counter-steer, with CarX Drift Racing as my reference. Not real enough to stop being fun, not arcade enough to stop asking for skill.</p></div>
+      <div class="card"><h3>Chaos between friends</h3><p>The other car is the obstacle. Shove it into the wall, and a hit while you're drifting lands twice as hard. But every hit pushes you back as well.</p></div>
+    </div>
+  </section>
+
+  <section class="band rule" aria-labelledby="toy-h">
+    <div class="wrap">
+      <h2 class="mark" id="toy-h">Catch the slide yourself</h2>
+      <p class="body">A top-down, simplified version of the handling in the game: two axles with their own grip, a handbrake that lets the rear go, and throttle that keeps it sliding. Pull the handbrake into a turn, then hold the angle with throttle and counter-steer. Watch the front wheels: the assist turns them into the slide. Every second sideways fills the momentum bar.</p>
+      <div class="toy">
+        <div class="toy-stage" id="toy" tabindex="0" role="application" aria-label="Drift toy. Arrow keys or W A S D to drive, Space for the handbrake.">
+          <canvas id="toy-c"></canvas>
+          <div class="toy-tag" aria-hidden="true"><span id="t-drift">Drift</span><span id="t-angle">Angle 0°</span><span id="t-best">Longest 0.0 s</span></div>
+          <div class="toy-hud" aria-hidden="true"><div><small>Km/h</small><b id="t-kmh">0</b></div><i id="t-bar"></i></div>
+          <button class="toy-start" type="button" id="toy-start"><span>Click to drive</span></button>
+        </div>
+        <div class="toy-ui">
+          <p class="keys"><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> or arrows to drive · <kbd>Space</kbd> handbrake · <kbd>R</kbd> reset · <kbd>Esc</kbd> to stop</p>
+          <div class="assist" role="group" aria-label="Counter-steer assist"><span>Counter-steer assist</span><button type="button" data-a="0" aria-pressed="false">Off</button><button type="button" data-a="0.6" aria-pressed="true">Medium</button><button type="button" data-a="1" aria-pressed="false">Strong</button></div>
+          <div class="pad" aria-label="Touch controls"><button type="button" data-k="left" aria-label="Steer left">&#9664;</button><button type="button" data-k="right" aria-label="Steer right">&#9654;</button><button type="button" class="hb" data-k="hb">Handbrake</button><button type="button" data-k="gas">Gas</button></div>
+          <p class="toy-note">Medium is what the game ships with: enough help to hold a drift on a keyboard, with the timing still up to you. The toy is a simplified 2D version built from my design doc's values; the game's final tuning is different.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band rule">
+    <div class="wrap split">
+      <div>
+        <h2 class="mark">I threw out the drift button</h2>
+        <p class="body">My first design was arcade: hold a drift button while turning, the car hops, swings its tail out by a fixed angle and curves on its own. Quick to build, and nothing to master.</p>
+        <p class="body">I rebuilt the handling around what actually happens in a drift: the rear tires lose grip. You start one with the handbrake, or with throttle in a fast corner, and hold it with throttle and counter-steer. Spin past the limit and the drift is over. The arcade part moved to the reward, the momentum bar, where it can't make the driving feel fake.</p>
+        <blockquote class="quote"><p>"It got about 120% better. Now it feels like a real drift game: you have to counter-steer at the right moment."</p><footer>My note right after the rebuild, translated from the original Portuguese.</footer></blockquote>
+      </div>
+      <figure style="margin:0"><div class="shot r169"><img src="assets/brift/test-lot.webp" alt="The black Chevette on a checkered test lot with traffic cones and a red ramp" loading="lazy" width="1600" height="900"></div><figcaption class="cap">The test lot where the handling was built, long before the mountain road existed.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="band rule">
+    <div class="wrap split rev">
+      <figure style="margin:0"><div class="shot r169"><img src="assets/brift/front.webp" alt="The white Chevette's headlights glowing through the night fog" loading="lazy" width="1600" height="900"></div><figcaption class="cap">I modeled the Chevette in Blender. The weight is all in how the body moves.</figcaption></figure>
+      <div>
+        <h2 class="mark">Weight you can see</h2>
+        <p class="body">Under the car there's only an invisible ball touching the road. I still wanted the car to look heavy, so the body does the acting:</p>
+        <ul class="traits">
+          <li>The nose follows a ramp from the moment the front reaches it, not when the middle of the car gets there.</li>
+          <li>In the air, the car follows its arc: nose up on take-off, nose down on the way back.</li>
+          <li>It squats when you accelerate, dives when you brake and rolls in corners, with a small wobble before it settles.</li>
+          <li>The angle you see in a drift is the real one from the handling. Nothing is faked for the camera.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="band rule">
+    <div class="wrap split">
+      <div>
+        <h2 class="mark">A camera that doesn't tire your eyes</h2>
+        <p class="body">The first chase camera used the engine's built-in lag. Whenever the frame rate dipped it jittered, and after a while it tired my eyes. I rebuilt it to look where the car is going, not where the nose points.</p>
+        <p class="body">In a drift you see the car sideways and the exit of the corner, and the camera stays calm while you correct the angle. A spin doesn't drag it around either. Holding one button flips to a look-back view, kept plain on purpose: it's a tool, not a show.</p>
+        <figure style="margin:26px 0 0;max-width:440px"><div class="shot r169"><img src="assets/brift/look-back.webp" alt="The look-back view: the white Chevette seen from the front, with the test lot behind it" loading="lazy" width="1600" height="900"></div><figcaption class="cap">The look-back view: your own front bumper and the road behind you.</figcaption></figure>
+      </div>
+      <figure style="margin:0"><div class="shot r169"><video data-auto muted loop playsinline preload="none" poster="assets/brift/drift-poster.webp" src="assets/brift/drift.mp4" aria-label="The black Chevette drifting along a rock wall at night, first from a cinematic camera, then from the gameplay camera"></video></div><figcaption class="cap">From the teaser: a cinematic take, then the real chase camera with the speed and the momentum bar.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="band rule">
+    <div class="wrap">
+      <h2 class="mark">Online, each player drives their own car</h2>
+      <p class="body">Two friends connect straight to each other by IP, through a free VPN, so no servers or store accounts are needed. One rule holds the online play together: each player's computer drives its own car. Nobody waits on the network to steer, so your car always feels smooth, and the other car is predicted from its last known speed.</p>
+      <p class="body">The cars never collide physically either. When they touch, the game works out a shove from how fast you hit, which avoids the classic online bug of cars bouncing apart like they exploded. The first test on my brother's PC, over Wi-Fi, showed the other car teleporting. Now it keeps moving at its last known speed until the next update arrives, so a correction is a nudge instead of a jump.</p>
+      <div class="pair">
+        <figure><div class="shot r169"><img src="assets/brift/two-windows.webp" alt="Two game windows side by side, each showing both white Chevettes from its own player's camera" loading="lazy" width="1600" height="900"></div><figcaption class="cap">Two cars in the same local session: each window drives its own car and sees the other one.</figcaption></figure>
+        <figure><div class="shot r169"><img src="assets/brift/duel.webp" alt="The white and the black Chevette side by side in a corner at night, with the speed HUD showing 104" loading="lazy" width="1600" height="900"></div><figcaption class="cap">Side by side at 104 km/h. One nudge here decides the corner.</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="band rule">
+    <div class="wrap">
+      <h2 class="mark">The mountain is the wall</h2>
+      <p class="body">The track is one road carved into mountains I sculpted by hand. There are no guard-rails: the mountains keep you on the road, so every wall you scrape is rock. There are no streetlights either, because it's a mountain. The night is moonlight pulled toward purple, headlights cutting through the fog, and tire smoke that only lights up when the car behind you catches it in its headlights.</p>
+      <div class="pair">
+        <figure><div class="shot r169"><img src="assets/brift/track.webp" alt="The whole track seen from above, a road winding through sculpted mountains" loading="lazy" width="1600" height="900"></div><figcaption class="cap">The whole track from above, before the night.</figcaption></figure>
+        <figure><div class="shot r169"><img src="assets/brift/night-drift.webp" alt="The white Chevette drifting through a corner at night, its headlights on the rock face and its tail lights glowing red on the asphalt" loading="lazy" width="1600" height="900"></div><figcaption class="cap">The same road at night: headlights on the rock, tail lights on the asphalt, and the momentum bar in the corner.</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="band rule">
+    <div class="wrap">
+      <h2 class="mark">Scoped to the core</h2>
+      <p class="body">One question decided every feature: does the first version need this? If not, it became an update. Nothing was deleted, and each cut is a possible episode on my channel.</p>
+      <div class="scroll" style="margin-top:28px">
+        <table class="stack">
+          <thead><tr><th>Planned</th><th>Shipped</th><th>Why</th></tr></thead>
+          <tbody>
+            <tr><td data-l="Planned">Four classic Brazilian cars and a car select screen</td><td data-l="Shipped" class="hi">One stylized drift Chevette, black for the host and white for the guest</td><td data-l="Why">Fewer models to build in a short production. More cars come in if the game finds its audience.</td></tr>
+            <tr><td data-l="Planned">A two-kilometer road, uphill and downhill, with a tunnel and guard-rails</td><td data-l="Shipped" class="hi">One night track, one direction, walled in by the mountains</td><td data-l="Why">The engine's landscape tools shape the road and the terrain together, so there was no road system to build.</td></tr>
+            <tr><td data-l="Planned">A turbo for finishing a drift</td><td data-l="Shipped" class="hi">Cut</td><td data-l="Why">It rewarded ending the drift and threw the car into the next corner. Without it there's one rule: drifting keeps you fast.</td></tr>
+            <tr><td data-l="Planned">Drift sparks that change color as the drift gets longer</td><td data-l="Shipped" class="hi">Cut</td><td data-l="Why">They didn't look right. The tire smoke stayed, and the momentum bar shows the rest.</td></tr>
+            <tr><td data-l="Planned">Oil slicks, speed cameras, potholes, speed bumps and falling off the edge</td><td data-l="Shipped" class="hi">Saved for updates</td><td data-l="Why">Not needed for the core: drive, race, ram. Each one can come back as an update.</td></tr>
+            <tr><td data-l="Planned">Race timer, positions, drift points and a stats table</td><td data-l="Shipped" class="hi">First across the line wins, then a rematch</td><td data-l="Why">The race only has to say who got there first.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="cols" style="margin-top:40px">
+        <div class="card"><h3>Opens fully loaded</h3><p>Discharge opened with textures still loading in. Brift waits behind a loading screen until everything is ready, and the countdown only starts once both players have finished loading.</p></div>
+        <div class="card"><h3>An engine you want to hear</h3><p>No single loop rising in pitch. The engine shifts gears, bounces off the rev limiter in fast drifts, and pops with quick flames from both exhausts when you lift off.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band rule">
+    <div class="wrap lesson">
+      <div><h2 class="mark">Lesson learned</h2><p class="pull">Polish the core until it carries the game. Everything else can be an update.</p></div>
+      <div class="body">
+        <p>Brift started as a big plan: four cars, a long road with uphill and downhill races, traps, oil and stats. Halfway through, I set one priority: get the driving right first, even if the rest ends up simpler, because the core carries everything else.</p>
+        <p>Along the way, the handling went from an arcade button to grip and weight, the turbo and the sparks were cut, and the game came down to one car, one road and one race against a friend. What shipped is small, but the part you play the most got the most care.</p>
+        <p>And the cuts didn't go to waste. The list became a roadmap: every feature can come back as its own update.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap"><a class="next t-ember" href="emberveil.html"><div><small>Next project</small><img src="assets/ember/logo.webp" alt="Emberveil" loading="lazy"></div><span class="go" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></a></div>
+</main>
+<footer class="foot"><div class="wrap"><ul><li><a href="mailto:kawanvasconcelos53@gmail.com">kawanvasconcelos53@gmail.com</a></li><li><a href="https://www.linkedin.com/in/kawan-vask/">LinkedIn</a></li><li><a href="https://www.youtube.com/@K-WanDev">YouTube</a></li><li><a href="resume.html">Resume</a></li></ul><p>&copy; <span data-year>2026</span> Kawan Vasconcelos. All game art shown is my own work unless noted.</p></div></footer><script src="assets/js/site.js"></script>
+<script>
+{
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Hero speedometer, like the in-game HUD: drifting keeps the bar up */
+  const sp = document.getElementById('speedo');
+  const spBar = document.getElementById('speedo-bar');
+  if (sp && !reduce) {
+    let t = 0;
+    setInterval(() => {
+      t += 0.6;
+      const emb = 55 + 40 * Math.sin(t * 0.35);
+      const kmh = Math.round(72 + 34 * (0.5 + 0.5 * Math.sin(t * 0.35 - 0.6)) + 3 * Math.sin(t * 2.1));
+      sp.textContent = kmh;
+      spBar.style.setProperty('--emb', emb.toFixed(0) + '%');
+    }, 600);
+  }
+
+  /* Drift toy: a 2D version of the game's two-axle handling (starting values from the design doc) */
+  const stage = document.getElementById('toy');
+  const cv = document.getElementById('toy-c');
+  const ctx = cv.getContext('2d');
+  if (!ctx.roundRect) ctx.roundRect = function (x, y, w, h) { this.rect(x, y, w, h); };
+  const start = document.getElementById('toy-start');
+  const kmhEl = document.getElementById('t-kmh'), barEl = document.getElementById('t-bar');
+  const driftEl = document.getElementById('t-drift'), angEl = document.getElementById('t-angle'), bestEl = document.getElementById('t-best');
+  const P = { vMaxBase: 2500, vMaxEmb: 3000, acc: 1400, brake: 3500, drag: 500, vRev: 700,
+    steerLow: 40, steerHigh: 10, steerMax: 55, assist: 0.6, a: 140, b: 130, cF: 5000, cR: 5500,
+    gripF: 520, gripR: 560, inertia: 14000, hbGrip: 0.2, hbBrake: 500, accGrip: 0.6,
+    steerRate: 8, throttleRate: 5, vMinDyn: 150, vFullDyn: 400, latGrip: 10,
+    driftMinV: 900, driftMinAng: 15, spinAng: 110, tolerance: 0.35, embGain: 25, embLoss: 12, embWait: 3 };
+  const LOT = { w: 14000, h: 9000 };                         // cm
+  const cones = [];
+  for (const cx of [-2100, 2100]) for (let i = 0; i < 10; i++) { const a = i / 10 * Math.PI * 2; cones.push([cx + Math.cos(a) * 900, Math.sin(a) * 900]); }
+  for (let i = -5; i <= 5; i++) cones.push([i * 1100, -2900], [i * 1100 + 550, 2900]);
+  const fin = (cur, tgt, dt, spd) => spd <= 0 ? tgt : cur + (tgt - cur) * Math.min(1, dt * spd);
+  const finC = (cur, tgt, dt, spd) => { const d = tgt - cur, s = spd * dt; return Math.abs(d) <= s ? tgt : cur + Math.sign(d) * s; };
+  const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+  const D2R = Math.PI / 180;
+  let car, marks, smoke, best = 0;
+  const reset = () => {
+    car = { x: 0, y: 600, th: -Math.PI / 2, vx: 0, vy: 0, w: 0, steer: 0, thr: 0, delta: 0, beta: 0, emb: 0, drifting: false,
+      tDrift: 0, tOut: 0, tNoDrift: 0, camX: 0, camY: 0 };
+    marks = []; smoke = [];
+  };
+  reset();
+  const keys = { up: false, down: false, left: false, right: false, hb: false };
+  const touch = { gas: false, left: false, right: false, hb: false };
+
+  const step = (dt) => {
+    const c = car;
+    const steerIn = (keys.right || touch.right ? 1 : 0) - (keys.left || touch.left ? 1 : 0);
+    const gas = keys.up || touch.gas ? 1 : 0, brk = keys.down ? 1 : 0, hb = keys.hb || touch.hb;
+    const fx = Math.cos(c.th), fy = Math.sin(c.th), rx = -fy, ry = fx;
+    let vF = c.vx * fx + c.vy * fy, vL = c.vx * rx + c.vy * ry;
+    c.steer = fin(c.steer, steerIn, dt, P.steerRate);
+    c.thr = fin(c.thr, gas, dt, P.throttleRate);
+    c.beta = vF > 50 ? Math.atan2(vL, vF) / D2R : 0;
+    const mix = clamp((vF - P.vMinDyn) / (P.vFullDyn - P.vMinDyn), 0, 1);
+    const range = P.steerLow + (P.steerHigh - P.steerLow) * clamp(Math.abs(vF) / P.vMaxBase, 0, 1);
+    c.delta = clamp(P.assist * c.beta * mix + c.steer * range, -P.steerMax, P.steerMax);
+    const vMax = P.vMaxBase + (P.vMaxEmb - P.vMaxBase) * c.emb / 100;
+    if (gas) vF = vF < vMax ? Math.min(vF + P.acc * dt, vMax) : fin(vF, vMax, dt, 1.5);
+    else if (brk) vF = vF > 50 ? vF - P.brake * dt : Math.max(vF - P.acc * 0.5 * dt, -P.vRev);
+    else vF = finC(vF, 0, dt, P.drag);
+    if (hb && vF > 0) vF = Math.max(vF - P.hbBrake * dt, 0);
+    const d = c.delta * D2R;
+    const gripR = P.gripR * (1 + (P.accGrip - 1) * c.thr) * (hb ? P.hbGrip : 1);
+    let wDyn = c.w, vLDyn = vL;
+    if (mix > 0) {
+      const vxx = Math.max(vF, P.vMinDyn);
+      const aF = Math.atan2(vL + c.w * P.a, vxx) - d, aR = Math.atan2(vL - c.w * P.b, vxx);
+      const FyF = clamp(-aF * P.cF, -P.gripF, P.gripF), FyR = clamp(-aR * P.cR, -gripR, gripR);
+      vF += -FyF * Math.sin(d) * dt;
+      vLDyn = vL + (FyF * Math.cos(d) + FyR) * dt;
+      wDyn = c.w + (FyF * Math.cos(d) * P.a - FyR * P.b) / P.inertia * dt;
+    }
+    const wCin = vF * Math.tan(d) / (P.a + P.b), vLCin = fin(vL, 0, dt, P.latGrip);
+    c.w = wCin + (wDyn - wCin) * mix;
+    vL = vLCin + (vLDyn - vLCin) * mix;
+    c.vx = fx * vF + rx * vL; c.vy = fy * vF + ry * vL;
+    c.th += c.w * dt;
+    c.x += c.vx * dt; c.y += c.vy * dt;
+    const hw = LOT.w / 2 - 300, hh = LOT.h / 2 - 300;           // rock walls: bounce off, lose speed
+    if (Math.abs(c.x) > hw) { c.x = Math.sign(c.x) * hw; c.vx *= -0.3; c.vy *= 0.6; }
+    if (Math.abs(c.y) > hh) { c.y = Math.sign(c.y) * hh; c.vy *= -0.3; c.vx *= 0.6; }
+    // Drift is measured, not switched on
+    const speed = Math.hypot(c.vx, c.vy), ab = Math.abs(c.beta);
+    const cond = vF > 0 && speed >= P.driftMinV && ab >= P.driftMinAng && ab < P.spinAng;
+    if (cond) {
+      if (!c.drifting) { c.drifting = true; c.tDrift = 0; }
+      c.tOut = 0; c.tDrift += dt; c.tNoDrift = 0; c.emb = Math.min(100, c.emb + P.embGain * dt);
+      if (c.tDrift > best) best = c.tDrift;
+    } else if (c.drifting) {
+      c.tOut += dt;
+      if (c.tOut > P.tolerance || ab >= P.spinAng) c.drifting = false;
+    }
+    if (!c.drifting) { c.tNoDrift += dt; if (c.tNoDrift > P.embWait) c.emb = Math.max(0, c.emb - P.embLoss * dt); }
+  };
+
+  /* Drawing */
+  let W = 0, H = 0, DPR = 1, scale = 1;
+  const fit = () => {
+    const r = stage.getBoundingClientRect();
+    DPR = Math.min(2, window.devicePixelRatio || 1);
+    W = r.width; H = r.height; cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
+    scale = W / (W < 600 ? 3400 : 4800);                       // px per cm: about 34 m or 48 m across
+  };
+  const rear = (side) => { const c = car, fx = Math.cos(c.th), fy = Math.sin(c.th); return [c.x - fx * P.b + -fy * side * 80, c.y - fy * P.b + fx * side * 80]; };
+  const front = (side) => { const c = car, fx = Math.cos(c.th), fy = Math.sin(c.th); return [c.x + fx * P.a + -fy * side * 80, c.y + fy * P.a + fx * side * 80]; };
+  let lastMark = null;
+  const effects = (dt) => {
+    if (car.drifting) {
+      const l = rear(-1), r = rear(1);
+      if (lastMark) marks.push([lastMark[0], lastMark[1], l, r]);
+      lastMark = [l, r];
+      if (marks.length > 900) marks.splice(0, marks.length - 900);
+      if (Math.random() < 0.7) for (const p of [l, r]) smoke.push({ x: p[0], y: p[1], r: 40 + Math.random() * 40, life: 0, max: 1.6 + Math.random() });
+    } else lastMark = null;
+    for (const s of smoke) { s.life += dt; s.r += 90 * dt; }
+    smoke = smoke.filter((s) => s.life < s.max).slice(-220);
+  };
+  const draw = () => {
+    const c = car;
+    c.camX = fin(c.camX, c.x + c.vx * 0.35, 1 / 60, 4); c.camY = fin(c.camY, c.y + c.vy * 0.35, 1 / 60, 4);
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    ctx.fillStyle = '#07060C'; ctx.fillRect(0, 0, W, H);
+    ctx.save();
+    ctx.translate(W / 2, H / 2); ctx.scale(scale, scale); ctx.translate(-c.camX, -c.camY);
+    // asphalt lot with a faint grid
+    ctx.fillStyle = '#1A1726'; ctx.fillRect(-LOT.w / 2, -LOT.h / 2, LOT.w, LOT.h);
+    ctx.strokeStyle = 'rgba(160,150,220,.06)'; ctx.lineWidth = 2 / scale;
+    ctx.beginPath();
+    for (let x = -LOT.w / 2; x <= LOT.w / 2; x += 500) { ctx.moveTo(x, -LOT.h / 2); ctx.lineTo(x, LOT.h / 2); }
+    for (let y = -LOT.h / 2; y <= LOT.h / 2; y += 500) { ctx.moveTo(-LOT.w / 2, y); ctx.lineTo(LOT.w / 2, y); }
+    ctx.stroke();
+    ctx.strokeStyle = 'rgba(255,196,60,.55)'; ctx.lineWidth = 14;          // double yellow line
+    ctx.beginPath(); for (const y of [-3800, 3800]) { ctx.moveTo(-LOT.w / 2 + 600, y - 14); ctx.lineTo(LOT.w / 2 - 600, y - 14); ctx.moveTo(-LOT.w / 2 + 600, y + 14); ctx.lineTo(LOT.w / 2 - 600, y + 14); } ctx.stroke();
+    ctx.strokeStyle = '#2A2440'; ctx.lineWidth = 260;                      // rock walls
+    ctx.strokeRect(-LOT.w / 2 + 130, -LOT.h / 2 + 130, LOT.w - 260, LOT.h - 260);
+    // skid marks
+    ctx.strokeStyle = 'rgba(4,3,8,.7)'; ctx.lineWidth = 24; ctx.lineCap = 'round';
+    ctx.beginPath();
+    for (const m of marks) { ctx.moveTo(m[0][0], m[0][1]); ctx.lineTo(m[2][0], m[2][1]); ctx.moveTo(m[1][0], m[1][1]); ctx.lineTo(m[3][0], m[3][1]); }
+    ctx.stroke();
+    // cones
+    for (const [x, y] of cones) { ctx.fillStyle = '#FF4B3A'; ctx.beginPath(); ctx.arc(x, y, 26, 0, 7); ctx.fill(); ctx.fillStyle = '#FFE9E0'; ctx.beginPath(); ctx.arc(x, y, 9, 0, 7); ctx.fill(); }
+    // headlight beams
+    const fx = Math.cos(c.th), fy = Math.sin(c.th);
+    ctx.save(); ctx.translate(c.x, c.y); ctx.rotate(c.th);
+    const g = ctx.createRadialGradient(240, 0, 20, 240, 0, 1500);
+    g.addColorStop(0, 'rgba(255,226,150,.42)'); g.addColorStop(1, 'rgba(255,226,150,0)');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(230, -70); ctx.lineTo(1700, -560); ctx.lineTo(1700, 560); ctx.lineTo(230, 70); ctx.closePath(); ctx.fill();
+    // wheels (front ones show the real steering angle, counter-steer included)
+    const wheel = (x, y, ang) => { ctx.save(); ctx.translate(x, y); ctx.rotate(ang); ctx.fillStyle = '#05040A'; ctx.fillRect(-34, -16, 68, 32); ctx.fillStyle = '#C9A24A'; ctx.fillRect(-34, -4, 68, 8); ctx.restore(); };
+    wheel(P.a, -92, car.delta * D2R); wheel(P.a, 92, car.delta * D2R); wheel(-P.b, -92, 0); wheel(-P.b, 92, 0);
+    // body: the white Chevette, seen from above
+    ctx.fillStyle = '#E7E3F4'; ctx.beginPath(); ctx.roundRect(-241, -78, 482, 156, 30); ctx.fill();
+    ctx.fillStyle = '#1B1830'; ctx.beginPath(); ctx.roundRect(-60, -66, 150, 132, 16); ctx.fill();
+    ctx.fillStyle = '#CFCAE6'; ctx.fillRect(-40, -58, 100, 116);
+    ctx.fillStyle = '#FFF4C8'; ctx.fillRect(224, -66, 14, 30); ctx.fillRect(224, 36, 14, 30);
+    ctx.fillStyle = '#FF2F45'; ctx.fillRect(-244, -68, 10, 32); ctx.fillRect(-244, 36, 10, 32);
+    ctx.restore();
+    // tail light glow
+    const tg = ctx.createRadialGradient(c.x - fx * 260, c.y - fy * 260, 10, c.x - fx * 260, c.y - fy * 260, 260);
+    tg.addColorStop(0, 'rgba(255,40,70,.35)'); tg.addColorStop(1, 'rgba(255,40,70,0)'); ctx.fillStyle = tg; ctx.beginPath(); ctx.arc(c.x - fx * 260, c.y - fy * 260, 260, 0, 7); ctx.fill();
+    // smoke, lit faintly by the night
+    for (const s of smoke) { const a = 0.32 * (1 - s.life / s.max); ctx.fillStyle = `rgba(200,192,235,${a.toFixed(3)})`; ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, 7); ctx.fill(); }
+    ctx.restore();
+  };
+  const hud = () => {
+    kmhEl.textContent = Math.round(Math.hypot(car.vx, car.vy) * 0.036);
+    barEl.style.setProperty('--emb', car.emb.toFixed(0) + '%');
+    driftEl.classList.toggle('on', car.drifting);
+    angEl.textContent = `Angle ${Math.round(Math.abs(car.beta))}°`;
+    bestEl.textContent = `Longest ${best.toFixed(1)} s`;
+  };
+
+  let running = false, visible = false, last = 0, acc = 0, raf = 0;
+  const loop = (t) => {
+    raf = 0;
+    if (!visible) return;
+    const dt = Math.min(0.05, (t - (last || t)) / 1000); last = t;
+    if (running) { acc += dt; while (acc >= 1 / 120) { step(1 / 120); acc -= 1 / 120; } effects(dt); }
+    draw(); hud();
+    if (running) raf = requestAnimationFrame(loop);
+  };
+  const kick = () => { if (!raf && visible) { last = 0; raf = requestAnimationFrame(loop); } };
+  const go = () => { running = true; start.hidden = true; stage.classList.add('loose'); stage.focus({ preventScroll: true }); kick(); };
+  const stop = () => { running = false; Object.keys(keys).forEach((k) => keys[k] = false); Object.keys(touch).forEach((k) => touch[k] = false); start.hidden = false; stage.classList.remove('loose'); };
+  start.addEventListener('click', go);
+  stage.addEventListener('click', (e) => { if (!running && e.target !== start) go(); });
+  const map = { ArrowUp: 'up', KeyW: 'up', ArrowDown: 'down', KeyS: 'down', ArrowLeft: 'left', KeyA: 'left', ArrowRight: 'right', KeyD: 'right', Space: 'hb', ShiftLeft: 'hb', ShiftRight: 'hb' };
+  stage.addEventListener('keydown', (e) => {
+    if (e.code === 'Escape') { stop(); return; }
+    if (!running && (e.code === 'Enter' || e.code === 'Space')) { e.preventDefault(); go(); return; }
+    if (e.code === 'KeyR' && running) { reset(); return; }
+    const k = map[e.code]; if (k && running) { keys[k] = true; e.preventDefault(); }
+  });
+  stage.addEventListener('keyup', (e) => { const k = map[e.code]; if (k) keys[k] = false; });
+  stage.addEventListener('blur', (e) => { Object.keys(keys).forEach((k) => keys[k] = false); if (running && !(e.relatedTarget && e.relatedTarget.closest('.toy'))) stop(); });
+  document.querySelectorAll('.pad button').forEach((b) => {
+    const k = b.dataset.k;
+    const on = (e) => { e.preventDefault(); if (!running) go(); touch[k] = true; b.classList.add('on'); };
+    const off = () => { touch[k] = false; b.classList.remove('on'); };
+    b.addEventListener('pointerdown', on); b.addEventListener('pointerup', off); b.addEventListener('pointerleave', off); b.addEventListener('pointercancel', off);
+    b.addEventListener('contextmenu', (e) => e.preventDefault());
+  });
+  document.querySelectorAll('.assist button').forEach((b) => b.addEventListener('click', () => {
+    P.assist = Number(b.dataset.a);
+    document.querySelectorAll('.assist button').forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
+    if (running) stage.focus({ preventScroll: true });
+  }));
+  new ResizeObserver(() => { fit(); if (!running) { draw(); hud(); } }).observe(stage);
+  new IntersectionObserver((en) => { visible = en[0].isIntersecting; if (visible) kick(); else if (running) stop(); }, { threshold: 0.15 }).observe(stage);
+}
+</script>
+</body></html>
