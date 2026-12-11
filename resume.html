@@ -25,15 +25,33 @@
 .side h3{font:600 15px var(--mono);color:var(--ink);margin:18px 0 10px}
 @media (max-width:860px){.cv-grid{grid-template-columns:minmax(0,1fr)}}
 @media print{
- body{background:#fff;color:#000;font-size:11pt}
+ :root{color-scheme:light;--ink:#111;--mute:#3d3d3d;--faint:#666;--line:#d4d4d4;--line2:#b8b8b8;--acc:#111}
+ html,body{background:#fff!important}
+ body{color:#000;font-size:11pt}
  .cv{padding:0}
  .wrap{padding:0;max-width:none}
  .cv-head,.job{border-color:#ccc}
  .cv-head .role,.cv h2,.job .where,.job ul,.side p,.side li,.side h3{color:#222}
  .tags span{border-color:#999;color:#000}
  .side a{color:#000}
- .cv-grid{grid-template-columns:1.75fr 1fr;gap:28px}
- @page{margin:14mm}
+ .cv-grid{grid-template-columns:1.6fr 1fr;gap:26px}
+ .side a{overflow-wrap:anywhere}
+ .job,.job li{break-inside:avoid}
+ .job h3,.cv h2{break-after:avoid}
+ .cv-head h1{font-size:26pt}
+ .cv-head .role{font-size:12pt}
+ .cv-grid{margin-top:22px}
+ .cv h2{font-size:10.5pt;margin-bottom:10px}
+ .cv section+section{margin-top:22px}
+ .job{padding-bottom:12px;margin-bottom:12px}
+ .job h3{font-size:13pt}
+ .job .where{font-size:10pt;margin:2px 0 8px}
+ .job ul,.side p,.side li,.cv .body{font-size:10.5pt;line-height:1.45}
+ .job li{margin-bottom:3px}
+ .side h3{font-size:10pt;margin:12px 0 7px}
+ .tags{gap:4px}
+ .tags span{font-size:8.5pt;padding:2px 8px}
+ @page{margin:12mm 13mm}
 }
 </style>
 </head>
