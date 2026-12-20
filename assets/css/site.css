@@ -197,3 +197,10 @@ td:first-child,td.hi{color:var(--ink)}
  .drop-list{display:block}
 }
 @media (prefers-reduced-motion:reduce){.drop,.nav.drop-open .drop,.drop-btn svg{transition:none}}
+/* Desktop: Projects sits right after the name; Resume and Contact stay on the right */
+@media (min-width:941px){
+ .nav nav{flex:1;display:flex}
+ .links{flex:1}
+ .links .has-drop{margin-right:auto}
+ .drop-list{justify-content:flex-start}
+}
