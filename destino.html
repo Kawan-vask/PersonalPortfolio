@@ -68,7 +68,7 @@ td.hi{color:var(--ink)}
       <h1 class="dd"><span class="a">Doctor</span><span class="b">Doom<span class="tag">48H<br>STUDY</span></span></h1>
       <p class="pitch">Play the villain. Float in front of your own castle and hold it against an army, then survive the god of thunder.</p>
       <div class="btns">
-        <a class="btn solid" href="#timeline">See it come together</a>
+        <a class="btn solid" href="#gameplay">Watch the gameplay</a>
         <a class="btn" href="https://www.youtube.com/@K-WanDev"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.8 15.1V8.9l5.8 3.1z"/></svg>Watch the devlog</a>
       </div>
       <p class="study">A fan game made in a 48-hour challenge and kept as a case study. Not playable, not distributed, not affiliated with Marvel.</p>
@@ -98,6 +98,27 @@ td.hi{color:var(--ink)}
       <div class="card"><h3>Overpower</h3><p>The player should feel like a god: big explosions, agents flying off as ragdolls, the kill counter climbing. The tension comes from protecting the castle, not from surviving a fair fight.</p></div>
       <div class="card"><h3>Readable at a glance</h3><p>Anyone watching should understand the fight in one look. One color per side, one effect per action: green is Doom's magic, cold blue-white is Thor's lightning, red on the ground means danger.</p></div>
       <div class="card"><h3>Simple beats perfect</h3><p>If a simpler solution looks the same on screen, it wins. In 48 hours, every hour spent on something the player can't see is an hour taken from something they can.</p></div>
+    </div>
+  </section>
+
+  <section class="band rule" id="gameplay">
+    <div class="wrap">
+      <h2 class="mark">From the player's seat</h2>
+      <p class="body">The game can't be downloaded, so this is how it plays: captured gameplay with the full HUD, no cinematic cameras. The interface is in Portuguese, the language the game was made in.</p>
+      <figure class="wide-fig" style="margin-top:28px"><div class="shot r169"><video data-auto muted loop playsinline preload="none" poster="assets/destino/gameplay-poster.webp" src="assets/destino/gameplay.mp4" aria-label="Gameplay from the over-the-shoulder camera: Doom fires the laser and throws orbs into waves of agents while the HUD shows health, castle health, wave and kill count"></video></div><figcaption class="cap">Waves two and three: the laser, orbs, kill-streak callouts and the end of a wave.</figcaption></figure>
+      <div class="split top" style="margin-top:44px">
+        <div>
+          <h3>Reading the HUD</h3>
+          <ul class="traits">
+            <li><span><strong>Top left:</strong> Doom's health, the heal charge <span class="kbd">E</span> and the laser energy <span class="kbd">Q</span>. A full bar blinks slowly, so the player knows a power is ready without reading numbers.</span></li>
+            <li><span><strong>Top center:</strong> the castle's health, always in view, because losing the castle ends the match.</span></li>
+            <li><span><strong>Top right:</strong> the current wave and the kill count.</span></li>
+            <li><span><strong>Center:</strong> kill-streak callouts (double kill, triple kill, massacre) reward exactly the crowd dives the design asks for.</span></li>
+            <li><span><strong>Edges:</strong> a red vignette flashes when Doom takes damage, so getting hit reads even mid-explosion.</span></li>
+          </ul>
+        </div>
+        <figure style="margin:0"><div class="shot r169"><img src="assets/destino/end.webp" alt="The defeat screen in comic style, reading Doom has fallen in Portuguese, with kills 67, time 03:27, castle 100%, biggest multi-kill 2, and a prompt to press R to play again" loading="lazy" width="1280" height="720"></div><figcaption class="cap">The end screen, here after losing the duel: kills, time, how much of the castle survived and the biggest multi-kill, so every run ends with a score to beat.</figcaption></figure>
+      </div>
     </div>
   </section>
 
@@ -179,6 +200,10 @@ td.hi{color:var(--ink)}
         <li><span><strong>He gets angrier, not tankier.</strong> At half health he enters a second phase and the lightning doubles from three circles to six, so the fight escalates instead of just lasting longer.</span></li>
         <li><span><strong>The laser can't skip the fight.</strong> It takes at most 25% of his health, and the castle takes no damage during the duel, so all the attention goes to him.</span></li>
       </ul>
+      <div class="pair">
+        <figure><div class="shot r169"><img src="assets/destino/boss.webp" alt="In-game boss fight: Doom and Thor face each other, with the player's HUD at the top and Thor's health bar along the bottom" loading="lazy" width="1280" height="720"></div><figcaption class="cap">In game: Thor's health bar runs along the bottom of the screen, Souls-style, and the player's HUD stays where it was all match.</figcaption></figure>
+        <figure><div class="shot r169"><video data-auto muted loop playsinline preload="none" poster="assets/destino/boss-gameplay-poster.webp" src="assets/destino/boss-gameplay.mp4" aria-label="Boss fight gameplay from the player's camera: red circles on the ground, dodges and green orbs against Thor"></video></div><figcaption class="cap">Twenty seconds of the duel from the player's camera: red circles, dodges and orbs.</figcaption></figure>
+      </div>
       <figure class="wide-fig"><div class="shot r169"><video data-auto muted loop playsinline preload="none" poster="assets/destino/thor-duel-poster.webp" src="assets/destino/thor-duel.mp4" aria-label="Doom and Thor fight on a dark plain: a green orb explodes, red lightning circles mark the ground, blue lightning answers"></video></div><figcaption class="cap">The duel: green against blue-white, with red marking where not to stand. Each side owns one color, so the fight reads at a glance.</figcaption></figure>
     </div>
   </section>

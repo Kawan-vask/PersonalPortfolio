@@ -4,16 +4,16 @@
 <style>
 .intro{position:relative;isolation:isolate;overflow:hidden;border-bottom:1px solid var(--line)}
 .stage{position:absolute;top:0;bottom:0;right:0;width:62%;z-index:-1}
-.stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:72% 100%}
+.stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:80% 100%}
 .vhs{position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0 2px,transparent 2px 4px)}
 .shade{position:absolute;inset:0;background:linear-gradient(90deg,#000 0%,#000 12%,rgba(0,0,0,.6) 30%,rgba(0,0,0,0) 52%),linear-gradient(0deg,#000 0%,transparent 14%)}
 .vhs-hud{position:absolute;right:clamp(18px,3vw,40px);top:24px;bottom:28px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end;font:400 30px/1 "VT323",var(--mono);color:#F3EEE2;text-shadow:2px 0 rgba(215,50,42,.6),-2px 0 rgba(80,140,255,.45)}
 .rec::before{content:"";display:inline-block;width:.42em;height:.42em;border-radius:50%;background:#D7322A;margin-right:.3em;vertical-align:.08em;animation:blink 1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
-.hero{padding-block:clamp(28px,4vw,64px) clamp(40px,5vw,72px);max-width:600px}
+.hero{padding-block:clamp(28px,4vw,64px) clamp(40px,5vw,72px);max-width:min(780px,62%)}
 .hero .kicker{color:var(--mute)}
-.hero h1{max-width:22ch;font-size:clamp(26px,2.7vw,38px)}
-.hero .lead{margin-top:20px;color:var(--mute);max-width:54ch;font-size:17px}
+.hero h1{max-width:28ch;font-size:clamp(26px,2.9vw,42px)}
+.hero .lead{margin-top:20px;color:var(--mute);max-width:66ch;font-size:17px}
 .hero .lead strong{color:var(--ink);font-weight:600}
 
 .projects{padding-top:clamp(36px,4vw,56px)}
@@ -45,6 +45,7 @@
 .feat .lv-body{padding:28px 32px;justify-content:center}
 .feat .lv-line{font-size:19px}
 @media (max-width:820px){
+ .hero{max-width:none}
  .feat .lv{display:flex}
  .feat .lv-art{border-right:0;border-bottom:1px solid var(--line)}
  .feat .lv-body{padding:16px 20px 20px}
