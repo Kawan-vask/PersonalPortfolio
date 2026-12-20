@@ -1,12 +1,12 @@
 
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Kawan Vasconcelos, Game Designer</title><meta name="claude:search" content="Portfolio of a game designer and systems designer. Visitors browse five game cards with screenshots, open case studies about their design decisions, watch the YouTube devlog channel and find contact details. Black, cinematic look with a camcorder still behind the intro and gameplay clips that play when a card is hovered."><meta name="description" content="Technical game designer from Brazil. Case studies of BAGMAN, Brift, Emberveil, Discharge and Hazy Fall: the feeling each game is built around and the design decisions behind it."><meta property="og:title" content="Kawan Vasconcelos, Game Designer"><meta property="og:description" content="Technical game designer from Brazil. Case studies of BAGMAN, Brift, Emberveil, Discharge and Hazy Fall: the feeling each game is built around and the design decisions behind it."><meta property="og:type" content="website"><meta property="og:url" content="https://kawan-vask.link/"><meta property="og:image" content="https://kawan-vask.link/assets/site/og.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#000000"><link rel="icon" href="assets/site/favicon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,300..800&family=JetBrains+Mono:wght@400..800&family=VT323&display=swap"><link rel="stylesheet" href="assets/css/site.css">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Kawan Vasconcelos, Game Designer</title><meta name="claude:search" content="Portfolio of a game designer and systems designer. Visitors browse six project cards with screenshots, open case studies about their design decisions, watch the YouTube devlog channel and find contact details. Black, cinematic look with a camcorder still behind the intro and gameplay clips that play when a card is hovered."><meta name="description" content="Technical game designer from Brazil. Case studies of BAGMAN, Brift, Emberveil, Discharge and Hazy Fall: the feeling each game is built around and the design decisions behind it."><meta property="og:title" content="Kawan Vasconcelos, Game Designer"><meta property="og:description" content="Technical game designer from Brazil. Case studies of BAGMAN, Brift, Emberveil, Discharge and Hazy Fall: the feeling each game is built around and the design decisions behind it."><meta property="og:type" content="website"><meta property="og:url" content="https://kawan-vask.link/"><meta property="og:image" content="https://kawan-vask.link/assets/site/og.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#000000"><link rel="icon" href="assets/site/favicon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,300..800&family=Bangers&family=JetBrains+Mono:wght@400..800&family=VT323&display=swap"><link rel="stylesheet" href="assets/css/site.css">
 <style>
 .intro{position:relative;isolation:isolate;overflow:hidden;border-bottom:1px solid var(--line)}
 .stage{position:absolute;top:0;bottom:0;right:0;width:62%;z-index:-1}
-.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 35%}
-.vhs{position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 2px,transparent 2px 4px)}
-.shade{position:absolute;inset:0;background:linear-gradient(90deg,#000 0%,#000 12%,rgba(0,0,0,.72) 28%,rgba(0,0,0,0) 56%),linear-gradient(0deg,#000 0%,transparent 20%)}
+.stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:72% 100%}
+.vhs{position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0 2px,transparent 2px 4px)}
+.shade{position:absolute;inset:0;background:linear-gradient(90deg,#000 0%,#000 12%,rgba(0,0,0,.6) 30%,rgba(0,0,0,0) 52%),linear-gradient(0deg,#000 0%,transparent 14%)}
 .vhs-hud{position:absolute;right:clamp(18px,3vw,40px);top:24px;bottom:28px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end;font:400 30px/1 "VT323",var(--mono);color:#F3EEE2;text-shadow:2px 0 rgba(215,50,42,.6),-2px 0 rgba(80,140,255,.45)}
 .rec::before{content:"";display:inline-block;width:.42em;height:.42em;border-radius:50%;background:#D7322A;margin-right:.3em;vertical-align:.08em;animation:blink 1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
@@ -49,7 +49,9 @@
  .feat .lv-art{border-right:0;border-bottom:1px solid var(--line)}
  .feat .lv-body{padding:16px 20px 20px}
  .feat .lv-line{font-size:17px}
- .stage{display:none}
+ .stage{position:relative;width:100%;height:min(86vw,400px);z-index:0}
+ .stage video{object-position:50% 100%}
+ .shade{background:linear-gradient(0deg,#000 0%,transparent 26%)}
  .lv-list{grid-template-columns:minmax(0,1fr);gap:18px}
  .lv-art{aspect-ratio:16/9}
  .lv-body{padding:16px 20px 20px}
@@ -59,8 +61,11 @@
 }
 @media (prefers-reduced-motion:reduce){.lv:hover .lv-art img{transform:none}}
 
-.lessons ol{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0 26px;position:relative}
-.lessons ol::before{content:"";position:absolute;left:0;right:0;top:8px;border-top:1px solid var(--line2)}
+.lessons ol{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px 26px;position:relative}
+.lessons ol::before{display:none}
+.lessons li::after{content:"";position:absolute;left:0;right:-26px;top:8px;border-top:1px solid var(--line2);z-index:-1}
+.lessons li{isolation:isolate}
+.lessons li:nth-child(3n)::after{right:0}
 .lessons li{position:relative;padding-top:38px}
 .lessons li::before{content:"";position:absolute;left:0;top:1px;width:15px;height:15px;border-radius:50%;background:#000;border:3px solid var(--acc)}
 .lessons .when{font:600 14px var(--mono);color:var(--acc);margin:0 0 12px}
@@ -70,6 +75,8 @@
  .lessons ol{grid-template-columns:minmax(0,1fr);gap:30px}
  .lessons ol::before{left:7px;right:auto;top:8px;bottom:8px;border-top:0;border-left:1px solid var(--line2)}
  .lessons li{padding:0 0 0 40px}
+ .lessons ol::before{display:block;content:"";position:absolute}
+ .lessons li::after{display:none}
 }
 
 .yt .split{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
@@ -86,14 +93,13 @@
 </style>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a><header class="nav"><div class="wrap"><a class="me" href="index.html"><img src="assets/site/avatar.webp" alt="" width="38" height="38">Kawan Vasconcelos</a><button class="menu-btn" aria-expanded="false" aria-controls="site-links">Menu</button><nav aria-label="Main"><ul class="links" id="site-links"><li><a href="destino.html"><span class="dot" style="--c:#7ED957"></span>Destino</a></li><li><a href="bagman.html"><span class="dot" style="--c:#D9A86C"></span>BAGMAN</a></li><li><a href="brift.html"><span class="dot" style="--c:#9A88FF"></span>Brift</a></li><li><a href="emberveil.html"><span class="dot" style="--c:#F0B03F"></span>Emberveil</a></li><li><a href="discharge.html"><span class="dot" style="--c:#E5322D"></span>Discharge</a></li><li><a href="hazy-fall.html"><span class="dot" style="--c:#36D7CC"></span>Hazy Fall</a></li><li><a href="resume.html">Resume</a></li><li><a class="cta" href="contact.html">Contact</a></li></ul></nav></div></header>
+<a class="skip" href="#main">Skip to content</a><header class="nav"><div class="wrap"><a class="me" href="index.html"><img src="assets/site/avatar.webp" alt="" width="38" height="38">Kawan Vasconcelos</a><button class="menu-btn" aria-expanded="false" aria-controls="site-links">Menu</button><nav aria-label="Main"><ul class="links" id="site-links"><li><a href="destino.html"><span class="dot" style="--c:#7ED957"></span>Dr. Doom</a></li><li><a href="bagman.html"><span class="dot" style="--c:#D9A86C"></span>BAGMAN</a></li><li><a href="brift.html"><span class="dot" style="--c:#9A88FF"></span>Brift</a></li><li><a href="emberveil.html"><span class="dot" style="--c:#F0B03F"></span>Emberveil</a></li><li><a href="discharge.html"><span class="dot" style="--c:#E5322D"></span>Discharge</a></li><li><a href="hazy-fall.html"><span class="dot" style="--c:#36D7CC"></span>Hazy Fall</a></li><li><a href="resume.html">Resume</a></li><li><a class="cta" href="contact.html">Contact</a></li></ul></nav></div></header>
 <main id="main">
 
   <section class="intro">
     <div class="stage" aria-hidden="true">
-      <img src="assets/bagman/face.webp" alt="" fetchpriority="high"><div class="vhs"></div>
+      <video class="me" muted loop playsinline autoplay preload="auto" poster="assets/site/me-poster.webp" src="assets/site/me.mp4"></video><div class="vhs"></div>
       <div class="shade"></div>
-      <div class="vhs-hud"><span class="rec">REC</span><span data-clock>31 OCT 2004 17:38</span></div>
     </div>
     <div class="wrap">
       <div class="hero">
@@ -113,15 +119,15 @@
       <h2 class="mark" id="projects">Projects</h2>
       <ol class="lv-list">
         <li><a class="lv t-destino" href="destino.html">
-          <span class="lv-art"><img src="assets/destino/ult-poster.webp" alt="" loading="lazy"><video data-hold muted loop playsinline preload="none" src="assets/destino/ult.mp4"></video></span>
+          <span class="lv-art"><img src="assets/destino/cover.webp" alt="" loading="lazy"><video data-hold muted loop playsinline preload="none" src="assets/destino/thor-duel.mp4"></video></span>
           <span class="lv-body">
-            <span class="lv-logo"><img src="assets/destino/logo.webp" alt="Doutor Destino" width="117" height="56"></span>
+            <span class="lv-logo"><span class="dd sm"><span class="a">Doctor</span><span class="b">Doom</span></span></span>
             <span class="lv-line">Play the villain: hold your castle against a horde, then face Thor. A 48-hour fan game, kept as a study.</span>
             <span class="lv-meta"><span class="new">Newest</span><span>Tower defense</span><span>Unreal Engine 5</span><span>48-hour study</span></span>
           </span>
         </a></li>
         <li><a class="lv t-bagman" href="bagman.html">
-          <span class="lv-art"><img src="assets/bagman/porch.webp" alt="" loading="lazy"></span>
+          <span class="lv-art"><img src="assets/bagman/face.webp" alt="" loading="lazy" style="object-position:50% 30%"></span>
           <span class="lv-body">
             <span class="lv-logo"><img src="assets/bagman/logo.webp" alt="BAGMAN" width="220" height="56"></span>
             <span class="lv-line">An ordinary to-do list at your grandmother's empty farmhouse, slowly going wrong.</span>
@@ -161,7 +167,7 @@
           </span>
         </a></li>
       </ol>
-      <p class="lv-hint">Each card opens a case study of the design decisions behind the game. Hover Destino, Brift, Emberveil or Hazy Fall to see them in motion.</p>
+      <p class="lv-hint">Each card opens a case study of the design decisions behind the game. Hover Doctor Doom, Brift, Emberveil or Hazy Fall to see them in motion.</p>
     </div>
   </section>
 
@@ -175,7 +181,7 @@
         <li class="t-discharge"><p class="when">Discharge</p><blockquote>A design document decides what goes into a game. Only playing it decides whether it stays.</blockquote><a href="discharge.html">Read the case study</a></li>
         <li class="t-brift"><p class="when">Brift</p><blockquote>Polish the core first. Everything that isn't the core can wait for an update.</blockquote><a href="brift.html">Read the case study</a></li>
         <li class="t-bagman"><p class="when">BAGMAN</p><blockquote>Show, don't explain. The scariest version of almost every moment was the one with less in it.</blockquote><a href="bagman.html">Read the case study</a></li>
-      <li class="t-destino"><p class="when">Doutor Destino</p><blockquote>Write the cut order before you start. Then the deadline can only take polish away.</blockquote><a href="destino.html">Read the case study</a></li>
+      <li class="t-destino"><p class="when">Doctor Doom</p><blockquote>Write the cut order before you start. Then the deadline can only take polish away.</blockquote><a href="destino.html">Read the case study</a></li>
       </ol>
     </div>
   </section>
