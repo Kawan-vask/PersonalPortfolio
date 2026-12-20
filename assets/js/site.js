@@ -27,6 +27,18 @@
     });
   }
 
+  /* Projects dropdown (desktop); on small screens the list sits inside the mobile menu */
+  const dropBtn = document.querySelector('.drop-btn');
+  if (nav && dropBtn) {
+    const drop = document.getElementById(dropBtn.getAttribute('aria-controls'));
+    if (drop && drop.querySelector('[aria-current=page]')) dropBtn.classList.add('cur');
+    const setDrop = (open) => { nav.classList.toggle('drop-open', open); dropBtn.setAttribute('aria-expanded', String(open)); };
+    dropBtn.addEventListener('click', (e) => { e.stopPropagation(); setDrop(!nav.classList.contains('drop-open')); });
+    document.addEventListener('click', (e) => { if (!nav.contains(e.target)) setDrop(false); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && nav.classList.contains('drop-open')) { setDrop(false); dropBtn.focus(); } });
+    if (drop) drop.addEventListener('focusout', (e) => { if (!nav.contains(e.relatedTarget)) setDrop(false); });
+  }
+
   /* Videos play only while on screen, and never under reduced motion */
   const vids = [...document.querySelectorAll('video[data-auto]')];
   if (!reduce && 'IntersectionObserver' in window) {

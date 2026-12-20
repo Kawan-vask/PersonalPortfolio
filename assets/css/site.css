@@ -178,3 +178,22 @@ td:first-child,td.hi{color:var(--ink)}
 .dd.sm{font-size:44px}.dd.sm::before{background-size:6px 6px;background-image:radial-gradient(circle,#7ED957 0 .9px,transparent 1.3px)}
 .dd.md{font-size:clamp(54px,7vw,84px)}
 .next .dd{color:inherit}
+/* Projects dropdown in the top bar */
+.drop-btn{display:flex;align-items:center;gap:8px;padding:9px 13px;border:0;border-radius:999px;background:none;color:var(--mute);font:inherit;cursor:pointer;white-space:nowrap}
+.drop-btn svg{transition:transform .2s}
+.drop-btn:hover,.drop-btn[aria-expanded=true],.drop-btn.cur{color:var(--ink);background:rgba(237,234,227,.07)}
+.drop-btn[aria-expanded=true] svg{transform:rotate(180deg)}
+.drop-btn:focus-visible{outline:1px solid var(--ink);outline-offset:2px}
+.drop{position:absolute;left:0;right:0;top:100%;background:rgba(0,0,0,.96);border-bottom:1px solid var(--line);opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .18s,transform .18s,visibility 0s .18s}
+.nav.drop-open .drop{opacity:1;visibility:visible;transform:none;transition:opacity .18s,transform .18s}
+.nav .drop .wrap{display:block;min-height:0;padding-block:14px}
+.drop-label{display:none}
+.drop-list{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;list-style:none;margin:0;padding:0}
+@media (max-width:940px){
+ .drop-btn{display:none}
+ .drop{position:static;opacity:1;visibility:visible;transform:none;background:none;border:0;transition:none}
+ .nav .drop .wrap{padding:0;max-width:none}
+ .drop-label{display:block;margin:0;padding:12px 6px 2px;font:600 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
+ .drop-list{display:block}
+}
+@media (prefers-reduced-motion:reduce){.drop,.nav.drop-open .drop,.drop-btn svg{transition:none}}
