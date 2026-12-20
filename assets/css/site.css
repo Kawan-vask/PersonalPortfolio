@@ -7,6 +7,7 @@
 
 :root{color-scheme:dark;--bg:#000;--ink:#EDEAE3;--mute:#A6A299;--faint:#77736C;--line:rgba(237,234,227,.15);--line2:rgba(237,234,227,.34);--acc:#EDEAE3;--acc2:#EDEAE3;--on-acc:#000;--mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;--sans:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;--r:18px;--gut:max(5vw,16px);--max:1240px}
 .t-bagman{--acc:#D9A86C;--acc2:#D7322A}
+.t-destino{--acc:#7ED957;--acc2:#D6B25E}
 .t-brift{--acc:#9A88FF;--acc2:#FFD23F}
 .t-ember{--acc:#F0B03F;--acc2:#E0702A}
 .t-discharge{--acc:#E5322D;--acc2:#A66BFF}

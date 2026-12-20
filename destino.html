@@ -1,0 +1,282 @@
+
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Doutor Destino, a 48-hour case study</title><meta name="description" content="Doutor Destino: a third-person tower defense fan game made in a 48-hour challenge in Unreal Engine 5. A study in game feel, readability and art direction. Not distributed."><meta property="og:title" content="Doutor Destino, a 48-hour case study"><meta property="og:description" content="A third-person tower defense fan game made in a 48-hour challenge in Unreal Engine 5. A study in game feel, readability and art direction."><meta property="og:type" content="website"><meta property="og:url" content="https://kawan-vask.link/destino"><meta property="og:image" content="https://kawan-vask.link/assets/destino/og.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#000000"><link rel="icon" href="assets/site/favicon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,300..800&family=Bangers&family=JetBrains+Mono:wght@400..800&family=VT323&display=swap"><link rel="stylesheet" href="assets/css/site.css">
+<style>
+.t-destino{--on-acc:#07140A}
+.phero .bg img{object-position:62% 30%;filter:brightness(1.08)}
+.phero::before{background:linear-gradient(90deg,#000 0%,rgba(0,0,0,.84) 30%,rgba(0,0,0,.2) 62%,transparent 82%),linear-gradient(0deg,#000 0%,transparent 32%)}
+.phero::after{content:"";position:absolute;inset:auto 0 0 auto;width:min(46vw,620px);height:62%;pointer-events:none;opacity:.32;background:radial-gradient(circle,var(--acc) 1.1px,transparent 1.6px) 0 0/11px 11px;-webkit-mask:linear-gradient(315deg,#000 0%,transparent 70%);mask:linear-gradient(315deg,#000 0%,transparent 70%)}
+.phero .plogo{width:min(400px,72%)}
+.study{display:inline-flex;gap:10px;align-items:center;margin-top:22px;font:500 12px/1.5 var(--mono);letter-spacing:.04em;color:var(--mute);max-width:460px}
+.study::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--acc)}
+@media (max-width:720px){.phero::before{background:linear-gradient(0deg,#000 10%,rgba(0,0,0,.68) 52%,rgba(0,0,0,.12))}.phero::after{display:none}}
+
+.wide-fig{margin:44px 0 0}
+.pillars{margin-top:44px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:40px}
+.pair figure{margin:0}
+@media (max-width:720px){.pair{grid-template-columns:minmax(0,1fr)}}
+.traits{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:12px}
+.traits li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:12px;color:var(--mute)}
+.traits li::before{content:"";width:8px;height:8px;margin-top:.62em;border-radius:50%;background:var(--acc)}
+.traits strong{color:var(--ink)}
+.num{font-family:"Bangers",var(--mono);font-weight:400;letter-spacing:.03em;color:var(--acc);font-size:1.15em}
+td.hi{color:var(--ink)}
+
+/* Interactive: 48 hours, frame by frame */
+.tl{margin-top:30px}
+.tl .shot{position:relative}
+.tl .shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s}
+.tl .shot img.on{opacity:1}
+.tl .stamp{position:absolute;left:14px;top:12px;z-index:2;font:400 26px/1 "Bangers",var(--mono);letter-spacing:.04em;color:#000;background:var(--acc);padding:6px 10px 4px;border-radius:6px;box-shadow:3px 3px 0 #000}
+.tl-ctrl{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;margin-top:20px}
+.tl-ctrl small{font:600 12px/1 var(--mono);color:var(--faint);letter-spacing:.06em}
+.tl input[type=range]{width:100%;accent-color:var(--acc);height:28px;cursor:pointer}
+.ticks{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin-top:4px}
+.ticks button{all:unset;cursor:pointer;text-align:center;font:600 11px/1.3 var(--mono);color:var(--faint);padding:6px 2px}
+.ticks button[aria-pressed=true]{color:var(--acc)}
+.ticks button:focus-visible{outline:1px solid var(--acc);border-radius:4px}
+.tl-cap{min-height:3.2em;margin-top:14px}
+.tl-cap b{color:var(--ink)}
+@media (max-width:720px){.ticks button{font-size:9px}.tl .stamp{font-size:20px}}
+
+/* Filter before/after */
+.cmp{position:relative;margin:0;--x:50%}
+.cmp .shot{position:relative;touch-action:pan-y;cursor:ew-resize}
+.cmp .shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cmp .shot .top{clip-path:inset(0 0 0 var(--x))}
+.cmp .bar{position:absolute;top:0;bottom:0;left:var(--x);width:2px;background:var(--acc);transform:translateX(-1px);pointer-events:none}
+.cmp .bar::after{content:"\2194";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:38px;height:38px;border-radius:50%;background:var(--acc);color:#000;display:grid;place-items:center;font:700 18px/1 var(--mono)}
+.cmp .lbl{position:absolute;top:12px;font:600 11px/1 var(--mono);letter-spacing:.06em;background:rgba(0,0,0,.66);color:var(--ink);padding:6px 8px;border-radius:6px;pointer-events:none}
+.cmp .lbl.l{left:12px}.cmp .lbl.r{right:12px}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.swatches{display:flex;flex-wrap:wrap;gap:14px;margin-top:22px}
+.swatches span{display:inline-flex;align-items:center;gap:8px;font:600 12px/1 var(--mono);color:var(--mute)}
+.swatches i{width:14px;height:14px;border-radius:50%;background:var(--c);box-shadow:0 0 0 1px var(--line2)}
+.note{font-size:13px;color:var(--faint);margin-top:14px}
+</style>
+</head>
+<body class="t-destino">
+<a class="skip" href="#main">Skip to content</a><header class="nav"><div class="wrap"><a class="me" href="index.html"><img src="assets/site/avatar.webp" alt="" width="38" height="38">Kawan Vasconcelos</a><button class="menu-btn" aria-expanded="false" aria-controls="site-links">Menu</button><nav aria-label="Main"><ul class="links" id="site-links"><li><a href="destino.html" aria-current=page><span class="dot" style="--c:#7ED957"></span>Destino</a></li><li><a href="bagman.html"><span class="dot" style="--c:#D9A86C"></span>BAGMAN</a></li><li><a href="brift.html"><span class="dot" style="--c:#9A88FF"></span>Brift</a></li><li><a href="emberveil.html"><span class="dot" style="--c:#F0B03F"></span>Emberveil</a></li><li><a href="discharge.html"><span class="dot" style="--c:#E5322D"></span>Discharge</a></li><li><a href="hazy-fall.html"><span class="dot" style="--c:#36D7CC"></span>Hazy Fall</a></li><li><a href="resume.html">Resume</a></li><li><a class="cta" href="contact.html">Contact</a></li></ul></nav></div></header>
+<main id="main">
+  <section class="phero">
+    <div class="bg"><img src="assets/destino/hero.webp" alt="" fetchpriority="high"></div>
+    <div class="wrap">
+      <img class="plogo" src="assets/destino/logo.webp" alt="Doutor Destino" width="400" height="192">
+      <p class="pitch">You're Doctor Doom, floating in front of your own castle, while an army comes to tear it down.</p>
+      <div class="btns">
+        <a class="btn solid" href="#timeline">See the 48 hours</a>
+        <a class="btn" href="https://www.youtube.com/@K-WanDev"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.8 15.1V8.9l5.8 3.1z"/></svg>Watch the devlog</a>
+      </div>
+      <p class="study">A fan game made as a 48-hour challenge and kept as a study. Not playable, not distributed, not affiliated with Marvel.</p>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <dl class="facts">
+      <div class="wide"><dt>My role</dt><dd>Game design and direction: rules, tuning, map, lighting, HUD layout, art direction</dd></div>
+      <div><dt>Engine</dt><dd>Unreal Engine 5</dd></div>
+      <div><dt>Production</dt><dd>48-hour challenge</dd></div>
+      <div><dt>Genre</dt><dd>Third-person tower defense</dd></div>
+      <div><dt>Status</dt><dd>Case study, not distributed</dd></div>
+    </dl>
+  </div>
+
+  <section class="band wrap">
+    <div class="split top">
+      <p class="thesis">A tower defense where you feel like a god, and the castle is the thing that can fall.</p>
+      <div>
+        <p class="lead" style="margin-bottom:1em">Hold the line in Latveria. Wipe out dozens of agents at a time with explosive orbs and a one-press laser while they shoot at you and at your castle. After the third wave, Thor drops out of the sky for the final fight.</p>
+        <p class="body">With only 48 hours, I wrote the cut order before starting. Four things could never be cut: <strong>the explosive orb, the horde, the castle you can lose and the laser.</strong> Everything else was negotiable. The first playable version existed on day one, and all four made it into the final game.</p>
+      </div>
+    </div>
+    <figure class="wide-fig"><div class="shot r169"><img src="assets/destino/horde.webp" alt="Doctor Doom in his green hood facing a squad of blue-armored agents on a dusty plain under a green sky" loading="lazy" width="1600" height="900"></div><figcaption class="cap">One man against the horde. The agents come in three waves, and the castle is what they really want.</figcaption></figure>
+    <div class="cols pillars">
+      <div class="card"><h3>Overpower</h3><p>The player should feel like a god. Big explosions, agents flying off as ragdolls, the kill counter climbing. The challenge comes from protecting the castle, not from surviving a fair fight.</p></div>
+      <div class="card"><h3>Readable at a glance</h3><p>Anyone watching should understand what's happening in one look. One color per side, one effect per action: green is Doom's magic, cold blue-white is Thor's lightning.</p></div>
+      <div class="card"><h3>Simple beats perfect</h3><p>If there's a simpler way to get the same result on screen, that's the one. In a 48-hour challenge, every hour spent on something the player can't see is an hour stolen from something they can.</p></div>
+    </div>
+  </section>
+
+  <section class="band rule" id="timeline">
+    <div class="wrap tl">
+      <h2 class="mark">48 hours, frame by frame</h2>
+      <p class="body">Drag through my own screen recordings, from the empty project to the final look. Every system was built on a gray stand-in first, so nothing ever waited for art.</p>
+      <div class="shot r169" id="tl-shot">
+        <span class="stamp" id="tl-stamp" aria-hidden="true">Day 1 · 12:50</span>
+        <img class="on" src="assets/destino/dev-1.webp" alt="A gray mannequin on an empty gray test level with green blocks" width="1280" height="720">
+        <img src="assets/destino/dev-2.webp" alt="The Doom character model open in a 3D tool, being prepared for the game" loading="lazy" width="1280" height="720">
+        <img src="assets/destino/dev-3.webp" alt="The mannequin floating above the gray test level" loading="lazy" width="1280" height="720">
+        <img src="assets/destino/dev-4.webp" alt="A first simple HUD with health and a kill counter, and a glowing orb hitting the ground" loading="lazy" width="1280" height="720">
+        <img src="assets/destino/dev-5.webp" alt="Doom casting a green circle on a desert plain while agents attack, with a castle health bar at the top" loading="lazy" width="1280" height="720">
+        <img src="assets/destino/dev-6.webp" alt="Doom floating in front of the castle with fires on its walls, agents running toward it" loading="lazy" width="1280" height="720">
+        <img src="assets/destino/dev-7.webp" alt="The castle under the final comic-book look, with flames on the towers" loading="lazy" width="1280" height="720">
+      </div>
+      <div class="tl-ctrl"><small>HOUR 1</small><input type="range" id="tl-range" min="0" max="6" step="1" value="0" aria-label="Development stage"><small>HOUR 48</small></div>
+      <div class="ticks" id="tl-ticks"></div>
+      <p class="body tl-cap" id="tl-cap" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section class="band rule">
+    <div class="wrap split">
+      <div>
+        <h2 class="mark">The laser is one press, not a hold</h2>
+        <p class="body">The laser started as something you hold down. I changed it to a single press: with the bar full, Q starts a sequence. Doom rises, the camera pulls back and follows him up, an arcane circle draws itself under him, and only then does the beam turn on.</p>
+        <p class="body">During that wind-up he can't take damage or throw orbs. The biggest power in the game stops being a key you keep pressed and becomes a moment you trigger and watch, staged for the camera. It's the moment that most needs to be readable at a glance.</p>
+      </div>
+      <figure style="margin:0"><div class="shot r169"><video data-auto muted loop playsinline preload="none" poster="assets/destino/ult-poster.webp" src="assets/destino/ult.mp4" aria-label="The camera rises with Doom from the ground as a green arcane circle lights up under him and the beam fires"></video></div><figcaption class="cap">The wind-up: the camera rises with Doom until the beam fires.</figcaption></figure>
+    </div>
+    <div class="wrap"><figure class="wide-fig"><div class="shot r169"><img src="assets/destino/laser.webp" alt="Doom firing a thick green beam through a glowing arcane circle" loading="lazy" width="1600" height="900"></div><figcaption class="cap">The payoff. The beam sweeps whole lines of agents at once.</figcaption></figure></div>
+  </section>
+
+  <section class="band rule">
+    <div class="wrap split rev">
+      <figure style="margin:0"><div class="shot r169"><img src="assets/destino/agents.webp" alt="Seen from behind an agent: a line of armored agents firing their guns toward Doom" loading="lazy" width="1600" height="900"></div><figcaption class="cap">Only a few agents get to shoot at Doom. The rest go for the castle.</figcaption></figure>
+      <div>
+        <h2 class="mark">Pressure without melting the player</h2>
+        <p class="body">A horde that all shoots at you at once doesn't feel like a god game. It feels like a bullet sponge. So the agents share shooting tokens: <strong>at most <span class="num">6</span> shoot at Doom at a time</strong>, and everyone else punishes the castle.</p>
+        <p class="body">That one rule is where the tower defense tension comes from. If you only protect yourself, you lose the castle. To save it you have to dive into the crowd, and the crowd is exactly where your orbs do the most damage.</p>
+      </div>
+    </div>
+    <div class="wrap"><div class="pair">
+      <figure><div class="shot r169"><img src="assets/destino/wave.webp" alt="A wave of agents running toward the castle walls" loading="lazy" width="1600" height="900"></div><figcaption class="cap">A wave heading for the walls.</figcaption></figure>
+      <figure><div class="shot r169"><img src="assets/destino/orb.webp" alt="Doom throwing green explosive orbs at a group of agents" loading="lazy" width="1600" height="900"></div><figcaption class="cap">The basic attack is an explosive orb, built to hit groups, not single targets.</figcaption></figure>
+    </div></div>
+  </section>
+
+  <section class="band rule">
+    <div class="wrap split">
+      <div>
+        <h2 class="mark">A boss that hurts his own side</h2>
+        <p class="body">After the third wave, lightning strikes and Thor lands. I tuned the duel so it stays a real fight:</p>
+        <ul class="traits">
+          <li><span><strong>His leap hits everyone.</strong> The slam kills and launches anyone in range, his own agents included. It started as a side effect, and I kept it because it's funny and it reads instantly.</span></li>
+          <li><span><strong>The laser can't skip the fight.</strong> It takes at most 25% of his health.</span></li>
+          <li><span><strong>Just the two of you.</strong> The castle takes no damage during the duel, so your attention goes to him.</span></li>
+          <li><span><strong>A boss bar you recognize.</strong> His health bar is styled after a Souls boss bar.</span></li>
+        </ul>
+      </div>
+      <figure style="margin:0"><div class="shot r169"><video data-auto muted loop playsinline preload="none" poster="assets/destino/jump-poster.webp" src="assets/destino/jump.mp4" aria-label="Thor leaping and slamming the ground next to Doom, lit by blue-white light"></video></div><figcaption class="cap">The leap: whoever is under it, friend or foe, goes flying.</figcaption></figure>
+    </div>
+    <div class="wrap"><figure class="wide-fig"><div class="shot r169"><img src="assets/destino/thor.webp" alt="Doom and Thor facing each other, green against blue-white, under a stormy green sky" loading="lazy" width="1600" height="900"></div><figcaption class="cap">Green against blue-white. Each side owns one color, so the duel reads even in a thumbnail.</figcaption></figure></div>
+  </section>
+
+  <section class="band rule">
+    <div class="wrap split rev">
+      <figure style="margin:0"><div class="shot r169"><video data-auto muted loop playsinline preload="none" poster="assets/destino/dash-poster.webp" src="assets/destino/dash.mp4" aria-label="Doom dashing forward across the plain toward the green rift"></video></div><figcaption class="cap">The dash, added on day two as part of the feel pass.</figcaption></figure>
+      <div>
+        <h2 class="mark">Doom floats instead of walking</h2>
+        <p class="body">A villain who levitates fits the fantasy, and it also solved a problem: no walk cycle, so no feet sliding on the ground. In a short production, that's an animation problem you simply don't have.</p>
+        <p class="body">Doom is on screen the whole time, so he's the only character that blends between animations. Agents and Thor play theirs directly. A hard cut is easy to forgive on someone who appears for a second, not on the hero.</p>
+        <p class="body">For mobility I added a dash: <strong>Shift, about 9 meters, a 1.5-second cooldown</strong>, and no damage taken while dashing.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band rule">
+    <div class="wrap">
+      <h2 class="mark">A comic book over real light</h2>
+      <p class="body">I wanted the look of a comic panel without losing the depth of real lighting. So the scene is lit normally first, and a comic-book filter goes on top. It's subtle on purpose: darker ink in the shadows and a halftone grain in the sky, so the frame reads as a comic without flattening the light. Drag the divider to compare the same shot with the filter off and on.</p>
+      <div class="cmp" id="cmp" style="margin-top:28px">
+        <div class="shot r169">
+          <img src="assets/destino/filter-off.webp" alt="The castle with realistic lighting and no filter" loading="lazy" width="1600" height="900">
+          <img class="top" src="assets/destino/filter-on.webp" alt="The same castle shot with the comic-book filter on" loading="lazy" width="1600" height="900">
+          <span class="bar" aria-hidden="true"></span>
+          <span class="lbl l">FILTER OFF</span><span class="lbl r">FILTER ON</span>
+          <input type="range" min="0" max="100" value="50" aria-label="Compare the shot without and with the comic filter">
+        </div>
+      </div>
+      <div class="cols" style="margin-top:40px">
+        <div class="card"><h3>A sky from another dimension</h3><p>A green rift and a giant planet hang over Latveria. They frame every wide shot and tie the sky to Doom's color, so even the background says whose land this is.</p></div>
+        <div class="card"><h3>A HUD in the same style</h3><p>The filter doesn't reach the interface, so the HUD had to be drawn to match: comic-style bars and lettering in Bangers, on a layout I planned before the art.</p></div>
+        <div class="card"><h3>Built for a 4 GB GPU</h3><p>The game had to run and record on my laptop. Textures were scaled down until the whole scene, filter included, fit in 4 GB of video memory.</p></div>
+      </div>
+      <div class="swatches" aria-label="Color code">
+        <span><i style="--c:#7ED957"></i>Doom, magic</span>
+        <span><i style="--c:#CFE6FF"></i>Thor, lightning</span>
+        <span><i style="--c:#F08A2E"></i>Castle, fire</span>
+        <span><i style="--c:#3D5FA8"></i>Agents</span>
+      </div>
+      <div class="pair">
+        <figure><div class="shot r169"><img src="assets/destino/castle.webp" alt="Doom standing in front of the burning castle walls" loading="lazy" width="1600" height="900"></div><figcaption class="cap">The castle on fire: the thing you're defending stays in frame in almost every shot.</figcaption></figure>
+        <figure><div class="shot r169"><img src="assets/destino/float.webp" alt="Doom floating with arms open above a glowing green circle, under the rift" loading="lazy" width="1600" height="900"></div><figcaption class="cap">All the final-game shots on this page were captured from the running game with scripted cameras. Nothing was hand-animated.</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="band rule">
+    <div class="wrap">
+      <h2 class="mark">Planned vs. shipped</h2>
+      <p class="body">The core shipped exactly as planned. What grew was polish, and almost all of it came from one question: will this look good on camera?</p>
+      <div class="scroll" style="margin-top:28px">
+        <table class="stack">
+          <thead><tr><th>Planned</th><th>Shipped</th><th>Why</th></tr></thead>
+          <tbody>
+            <tr><td data-l="Planned">Explosive orb with ragdolls, a horde in three waves, a castle you can lose, the laser</td><td data-l="Shipped" class="hi">All of it</td><td data-l="Why">These were the four things on the never-cut list.</td></tr>
+            <tr><td data-l="Planned">No dash</td><td data-l="Shipped" class="hi">A dash on Shift, about 9 m, 1.5 s cooldown</td><td data-l="Why">Added on day two, in the feel pass.</td></tr>
+            <tr><td data-l="Planned">A simple HUD</td><td data-l="Shipped" class="hi">A comic-style HUD on my own layout</td><td data-l="Why">The filter doesn't reach the HUD, so it had to be drawn in the same style.</td></tr>
+            <tr><td data-l="Planned">No visual filter</td><td data-l="Shipped" class="hi">A comic-book filter over real lighting, tuned for 4 GB of video memory</td><td data-l="Why">To lock the look of the video.</td></tr>
+            <tr><td data-l="Planned">No sound</td><td data-l="Shipped" class="hi">Sound from royalty-free and CC0 libraries</td><td data-l="Why">So the game could be recorded with sound.</td></tr>
+            <tr><td data-l="Planned">No menu, options, saves, translation, extra maps or gamepad</td><td data-l="Shipped" class="hi">Only a pause screen</td><td data-l="Why">It was made for a video, not a release.</td></tr>
+            <tr><td data-l="Planned">No trailer</td><td data-l="Shipped" class="hi">40 scripted in-game shots and a final scene of about 55 seconds</td><td data-l="Why">The video needed footage, and the game could film itself.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="band rule">
+    <div class="wrap lesson">
+      <div><h2 class="mark">Lesson learned</h2><p class="pull">Write the cut order before you start. Then the deadline can only take polish away.</p></div>
+      <div class="body">
+        <p>Before anything else, I ranked every feature from "never cut" to "cut first". Because of that, the first playable version existed on day one, and the four things that make the game what it is were safe from the start.</p>
+        <p>After that, the plan kept growing. It listed eight blocks of work, and I ended with about twenty-one. Every extra block was polish: the dash, the HUD, the filter, sound, the shots. The deadline was the only thing that stopped it, and that was fine, because the core was already done.</p>
+        <p>It's a fan game, so it was never released. It stays here as a study of what I can direct, tune and make look good in 48 hours.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap"><a class="next t-bagman" href="bagman.html"><div><small>Next project</small><img src="assets/bagman/logo.webp" alt="BAGMAN" loading="lazy"></div><span class="go" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></a></div>
+</main>
+<footer class="foot"><div class="wrap"><ul><li><a href="mailto:kawanvasconcelos53@gmail.com">kawanvasconcelos53@gmail.com</a></li><li><a href="https://www.linkedin.com/in/kawan-vask/">LinkedIn</a></li><li><a href="https://www.youtube.com/@K-WanDev">YouTube</a></li><li><a href="resume.html">Resume</a></li></ul><p>&copy; <span data-year>2026</span> Kawan Vasconcelos. Non-commercial fan project: Doctor Doom and Thor are Marvel characters, and the character and environment models are third-party assets. The game design, map, lighting, tuning and HUD layout are my work.</p></div></footer><script src="assets/js/site.js"></script>
+<script>
+{
+  /* 48 hours, frame by frame */
+  const steps = [
+    ['Day 1 · 12:50', '<b>Hour one.</b> An empty test level and the gray mannequin. Movement, camera and attacks were built here, before any art.'],
+    ['Day 1 · 14:08', '<b>Picking the hero.</b> I chose a Doom model and prepared it in a 3D tool so it fit the standard skeleton, which saved building a new rig.'],
+    ['Day 1 · 15:11', '<b>Floating.</b> Still on the mannequin, Doom already hovers instead of walking.'],
+    ['Day 1 · 15:16', '<b>First HUD and the orb.</b> Health, heal charge and a kill counter, and the explosive basic attack.'],
+    ['Day 2 · evening', '<b>The arena.</b> A desert plain, the castle health bar, wave counter and agents closing in.'],
+    ['Day 2 · evening', '<b>The castle.</b> Fire on the walls as it takes damage, and Doom holding the line in front of it.'],
+    ['Hour 48', '<b>The final look.</b> Real lighting with the comic-book filter on top, the green rift in the sky.']
+  ];
+  const shot = document.getElementById('tl-shot');
+  const imgs = shot ? [...shot.querySelectorAll('img')] : [];
+  const range = document.getElementById('tl-range');
+  const stamp = document.getElementById('tl-stamp');
+  const cap = document.getElementById('tl-cap');
+  const ticks = document.getElementById('tl-ticks');
+  const labels = ['Hour 1','Model','Float','HUD','Arena','Castle','Final'];
+  const btns = labels.map((l, i) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = l; b.addEventListener('click', () => { range.value = i; show(i); }); ticks.appendChild(b); return b; });
+  function show(i){
+    i = +i;
+    imgs.forEach((im, k) => { im.classList.toggle('on', k === i); if (Math.abs(k - i) <= 1) im.loading = 'eager'; });
+    stamp.textContent = steps[i][0];
+    cap.innerHTML = steps[i][1];
+    btns.forEach((b, k) => b.setAttribute('aria-pressed', k === i));
+  }
+  if (range){ range.addEventListener('input', e => show(e.target.value)); show(0); }
+
+  /* Filter before/after */
+  const cmp = document.getElementById('cmp');
+  if (cmp){
+    const inp = cmp.querySelector('input');
+    const set = v => cmp.style.setProperty('--x', v + '%');
+    inp.addEventListener('input', e => set(e.target.value));
+    set(inp.value);
+  }
+}
+</script>
+</body></html>
